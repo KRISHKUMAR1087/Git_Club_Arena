@@ -1,23 +1,25 @@
 'use client';
 
 import React, { useState } from 'react';
-import { Sparkles, Search, Filter, Lock, CheckCircle2, Flame, RefreshCw } from 'lucide-react';
-import { QUESTS_DATA, QuestStatus, QuestCategory, QuestDifficulty } from '@/lib/mockData';
-import { QuestCard, LightningDivider } from '@/components/ParchmentCard';
+import Link from 'next/link';
+import { Sparkles, Search, Filter, Lock, CheckCircle2, Flame, RefreshCw, PlusCircle } from 'lucide-react';
+import { QuestCard } from '@/components/ParchmentCard';
 import { useArenaStore } from '@/lib/store';
 
 export default function ChallengesPage() {
-  const { isMounted, state } = useArenaStore();
+  const { isMounted, state, allQuests } = useArenaStore();
   const [activeTab, setActiveTab] = useState<'active' | 'upcoming' | 'completed' | 'all'>('active');
   const [searchQuery, setSearchQuery] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<string>('all');
   const [difficultyFilter, setDifficultyFilter] = useState<string>('all');
 
-  const activeCount = QUESTS_DATA.filter((q) => q.status === 'active').length;
-  const upcomingCount = QUESTS_DATA.filter((q) => q.status === 'upcoming').length;
-  const completedCount = QUESTS_DATA.filter((q) => q.status === 'completed').length;
+  const questsToDisplay = isMounted ? allQuests : [];
 
-  const filteredQuests = QUESTS_DATA.filter((quest) => {
+  const activeCount = questsToDisplay.filter((q) => q.status === 'active').length;
+  const upcomingCount = questsToDisplay.filter((q) => q.status === 'upcoming').length;
+  const completedCount = questsToDisplay.filter((q) => q.status === 'completed').length;
+
+  const filteredQuests = questsToDisplay.filter((quest) => {
     // Tab filtering
     if (activeTab === 'active' && quest.status !== 'active') return false;
     if (activeTab === 'upcoming' && quest.status !== 'upcoming') return false;
@@ -41,19 +43,31 @@ export default function ChallengesPage() {
   });
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-24">
-      {/* Header Title */}
-      <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3 py-1 rounded-full text-xs font-heading text-gold-300">
-          <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-          <span>GIT CLUB ARENA • QUEST VAULT</span>
+    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-24 select-none">
+      {/* Header Title & Admin Action */}
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div className="text-center md:text-left space-y-2">
+          <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3 py-1 rounded-full text-xs font-heading text-gold-300">
+            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+            <span>GIT CLUB ARENA • QUEST VAULT</span>
+          </div>
+          <h1 className="text-3xl sm:text-4xl font-heading font-extrabold gold-heading">
+            WIZARD QUESTS & CHALLENGES
+          </h1>
+          <p className="text-xs sm:text-sm text-navy-300">
+            Discover active coding tasks, resolve merge conflicts, craft responsive web pages, and cast spell solutions for House Points.
+          </p>
         </div>
-        <h1 className="text-3xl sm:text-4xl font-heading font-extrabold gold-heading">
-          WIZARD QUESTS & CHALLENGES
-        </h1>
-        <p className="text-xs sm:text-sm text-navy-300">
-          Discover active coding tasks, resolve merge conflicts, craft responsive web pages, and cast spell solutions for House Points.
-        </p>
+
+        {/* Admin Create Quest Action Button */}
+        <Link
+          href="/admin"
+          className="btn-wizard py-2.5 px-4 text-xs uppercase tracking-wider shrink-0 flex items-center gap-2"
+          title="Open Admin Portal to create custom detailed challenges"
+        >
+          <PlusCircle className="w-4 h-4" />
+          <span>Admin: Create Quest</span>
+        </Link>
       </div>
 
       {/* Tabs Row (Active / Upcoming / Completed / All) */}
@@ -62,7 +76,7 @@ export default function ChallengesPage() {
           { key: 'active', label: 'Active Quests', count: activeCount, icon: Flame },
           { key: 'upcoming', label: 'Upcoming Quests', count: upcomingCount, icon: Lock },
           { key: 'completed', label: 'Completed Quests', count: completedCount, icon: CheckCircle2 },
-          { key: 'all', label: 'All Vault Quests', count: QUESTS_DATA.length, icon: Sparkles },
+          { key: 'all', label: 'All Vault Quests', count: questsToDisplay.length, icon: Sparkles },
         ].map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.key;
@@ -171,20 +185,25 @@ export default function ChallengesPage() {
           </div>
           <h3 className="text-xl font-heading font-bold gold-heading">No Matching Quests Found</h3>
           <p className="text-xs text-navy-400">
-            No challenges match your current search query or filter parameters. Try broadening your criteria!
+            No challenges match your current search query or filter parameters. Try broadening your criteria or create a custom quest!
           </p>
-          <button
-            type="button"
-            onClick={() => {
-              setSearchQuery('');
-              setCategoryFilter('all');
-              setDifficultyFilter('all');
-              setActiveTab('active');
-            }}
-            className="btn-wizard py-2 px-4 text-xs uppercase tracking-wider"
-          >
-            Clear Filters & View Active Quests
-          </button>
+          <div className="flex flex-wrap items-center justify-center gap-3">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setCategoryFilter('all');
+                setDifficultyFilter('all');
+                setActiveTab('active');
+              }}
+              className="btn-wizard py-2 px-4 text-xs uppercase tracking-wider"
+            >
+              Clear Filters
+            </button>
+            <Link href="/admin" className="btn-secondary-wizard py-2 px-4 text-xs uppercase tracking-wider">
+              Create New Quest
+            </Link>
+          </div>
         </div>
       )}
     </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { QUESTS_DATA, Quest, ALL_BADGES } from './mockData';
+import { QUESTS_DATA, Quest } from './mockData';
 
 export interface UserSubmission {
   questId: string;
@@ -26,11 +26,12 @@ export interface UserState {
   submissions: Record<string, UserSubmission>;
   unlockedBadges: string[];
   activityLog: Array<{ id: string; title: string; timestamp: string; points: number }>;
+  customQuests: Quest[];
   isOnboarded: boolean;
   secretChamberUnlocked: boolean;
 }
 
-const STORAGE_KEY = 'git_club_arena_user_state_v2';
+const STORAGE_KEY = 'git_club_arena_user_state_v3';
 
 const INITIAL_STATE: UserState = {
   isLoggedIn: true,
@@ -76,6 +77,7 @@ const INITIAL_STATE: UserState = {
     { id: '2', title: 'Completed "Poster for the Yule Ball"', timestamp: 'Yesterday', points: 120 },
     { id: '3', title: 'Completed "Triwizard Tournament Score Tracker"', timestamp: '2 days ago', points: 130 }
   ],
+  customQuests: [],
   isOnboarded: true,
   secretChamberUnlocked: false
 };
@@ -134,6 +136,14 @@ export function useArenaStore() {
     const updated: UserState = {
       ...state,
       ...details
+    };
+    saveState(updated);
+  };
+
+  const addCustomQuest = (newQuest: Quest) => {
+    const updated: UserState = {
+      ...state,
+      customQuests: [newQuest, ...(state.customQuests || [])]
     };
     saveState(updated);
   };
@@ -227,6 +237,7 @@ export function useArenaStore() {
     saveState(INITIAL_STATE);
   };
 
+  const allQuests = [...(state.customQuests || []), ...QUESTS_DATA];
   const level = calculateLevel(state.points);
   const currentXpInLevel = state.points % 200;
   const xpForNextLevel = 200;
@@ -235,11 +246,13 @@ export function useArenaStore() {
   return {
     isMounted,
     state,
+    allQuests,
     level,
     levelProgress,
     login,
     logout,
     updateProfileDetails,
+    addCustomQuest,
     setQuestDraft,
     submitQuest,
     unlockSecretChamber,

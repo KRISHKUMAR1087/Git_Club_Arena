@@ -3,8 +3,7 @@
 import React, { useState, use } from 'react';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { Sparkles, Clock, CheckCircle2, ArrowLeft, ArrowRight, Code2, ShieldAlert, Send, Lock, FileCode, Github, ExternalLink } from 'lucide-react';
-import { QUESTS_DATA, Quest } from '@/lib/mockData';
+import { Sparkles, CheckCircle2, ArrowLeft, ArrowRight, Code2, ShieldAlert, Send, Lock, Github, ExternalLink } from 'lucide-react';
 import { useArenaStore } from '@/lib/store';
 import SubmissionModal from '@/components/SubmissionModal';
 import { soundManager } from '@/lib/audio';
@@ -15,25 +14,42 @@ interface PageProps {
 
 export default function QuestDetailPage({ params }: PageProps) {
   const { id } = use(params);
-  const quest = QUESTS_DATA.find((q) => q.id === id);
+  const { isMounted, state, allQuests, setQuestDraft } = useArenaStore();
+  const [showSubmissionModal, setShowSubmissionModal] = useState(false);
 
-  if (!quest) {
+  const questList = isMounted ? allQuests : [];
+  const quest = questList.find((q) => q.id === id);
+
+  if (isMounted && !quest) {
     notFound();
   }
 
-  const { isMounted, state, setQuestDraft } = useArenaStore();
-  const [showSubmissionModal, setShowSubmissionModal] = useState(false);
+  const activeQuest = quest || {
+    id,
+    title: 'The Sorting Hat Algorithm',
+    category: 'Coding' as const,
+    difficulty: 'Adept' as const,
+    difficultyLabel: 'Medium' as const,
+    points: 175,
+    status: 'active' as const,
+    deadline: 'Sept 30, 2026 • 04:20 PM',
+    description: 'Write a function that takes a wizard student profile and deterministically assigns them to one of four House Chambers.',
+    requirements: ['Implement house scoring formula', 'Return confidence percentage'],
+    rules: ['TypeScript/JavaScript only'],
+    submissionType: 'github' as const,
+    solvedCount: 42,
+  };
 
-  const existingSubmission = isMounted ? state.submissions[quest.id] : undefined;
-  const userStatus = existingSubmission?.status || (quest.status === 'completed' ? 'Completed' : 'Not Started');
-  const isUpcoming = quest.status === 'upcoming';
+  const existingSubmission = isMounted ? state.submissions[activeQuest.id] : undefined;
+  const userStatus = existingSubmission?.status || (activeQuest.status === 'completed' ? 'Completed' : 'Not Started');
+  const isUpcoming = activeQuest.status === 'upcoming';
 
-  const nextQuest = QUESTS_DATA.find((q) => q.id !== quest.id && q.status === 'active');
+  const nextQuest = questList.find((q) => q.id !== activeQuest.id && q.status === 'active');
 
   const handlePrimaryAction = () => {
     soundManager.playClick();
     if (userStatus === 'Not Started') {
-      setQuestDraft(quest.id, { status: 'In Progress' });
+      setQuestDraft(activeQuest.id, { status: 'In Progress' });
     }
     setShowSubmissionModal(true);
   };
@@ -53,10 +69,10 @@ export default function QuestDetailPage({ params }: PageProps) {
           <div className="parchment-card p-6 border-gold-500/40">
             <div className="flex flex-wrap items-center gap-2 mb-3">
               <span className="text-xs font-heading font-bold px-3 py-1 rounded-md bg-gold-500/20 text-gold-300 border border-gold-500/30">
-                {quest.category}
+                {activeQuest.category}
               </span>
               <span className="text-xs font-heading font-bold px-3 py-1 rounded-md bg-navy-900 text-gold-400 border border-gold-500/20">
-                {quest.difficulty} ({quest.difficultyLabel})
+                {activeQuest.difficulty} ({activeQuest.difficultyLabel})
               </span>
               <span className={`text-xs font-heading font-bold px-3 py-1 rounded-md ${
                 userStatus === 'Completed' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/30' :
@@ -68,16 +84,16 @@ export default function QuestDetailPage({ params }: PageProps) {
             </div>
 
             <h1 className="text-2xl sm:text-4xl font-heading font-extrabold gold-heading mb-4">
-              {quest.title}
+              {activeQuest.title}
             </h1>
 
             <p className="text-sm text-navy-200 leading-relaxed font-body">
-              {quest.description}
+              {activeQuest.description}
             </p>
           </div>
 
           {/* Parchment Code Snippet Scroll */}
-          {quest.codeSnippet && (
+          {activeQuest.codeSnippet && (
             <div className="parchment-card p-6 border-gold-500/40 bg-navy-950/90 relative overflow-hidden">
               <div className="flex items-center justify-between border-b border-gold-500/20 pb-3 mb-4">
                 <div className="flex items-center gap-2 text-xs font-heading font-bold text-gold-300">
@@ -85,12 +101,12 @@ export default function QuestDetailPage({ params }: PageProps) {
                   <span>Enchanted Parchment Code Scroll</span>
                 </div>
                 <span className="text-[10px] font-mono text-navy-400 uppercase">
-                  {quest.snippetLanguage || 'TypeScript'}
+                  {activeQuest.snippetLanguage || 'TypeScript'}
                 </span>
               </div>
 
               <pre className="p-4 rounded-xl bg-navy-900/90 border border-gold-500/20 overflow-x-auto text-xs font-mono text-gold-200 leading-relaxed">
-                <code>{quest.codeSnippet}</code>
+                <code>{activeQuest.codeSnippet}</code>
               </pre>
             </div>
           )}
@@ -103,7 +119,7 @@ export default function QuestDetailPage({ params }: PageProps) {
             </h2>
 
             <ul className="space-y-3">
-              {quest.requirements.map((req, idx) => (
+              {activeQuest.requirements.map((req, idx) => (
                 <li key={idx} className="flex items-start gap-3 text-xs text-navy-200">
                   <div className="w-5 h-5 rounded-full bg-gold-500/20 border border-gold-500/40 flex items-center justify-center shrink-0 mt-0.5 text-gold-300 font-bold text-[10px]">
                     {idx + 1}
@@ -122,7 +138,7 @@ export default function QuestDetailPage({ params }: PageProps) {
             </h2>
 
             <ul className="space-y-2.5">
-              {quest.rules.map((rule, idx) => (
+              {activeQuest.rules.map((rule, idx) => (
                 <li key={idx} className="flex items-center gap-2.5 text-xs text-navy-300">
                   <span className="text-gold-400 text-sm">⚡</span>
                   <span>{rule}</span>
@@ -141,34 +157,34 @@ export default function QuestDetailPage({ params }: PageProps) {
               </span>
               <div className="text-3xl font-heading font-extrabold gold-heading flex items-center justify-center gap-1.5">
                 <Sparkles className="w-6 h-6 text-gold-400" />
-                <span>{quest.points} HP</span>
+                <span>{activeQuest.points} HP</span>
               </div>
             </div>
 
             <div className="space-y-3.5 text-xs text-navy-300">
               <div className="flex items-center justify-between">
                 <span className="text-navy-400">Category</span>
-                <span className="font-heading font-bold text-gold-200">{quest.category}</span>
+                <span className="font-heading font-bold text-gold-200">{activeQuest.category}</span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-navy-400">Difficulty</span>
-                <span className="font-heading font-bold text-gold-200">{quest.difficulty}</span>
+                <span className="font-heading font-bold text-gold-200">{activeQuest.difficulty}</span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-navy-400">Deadline</span>
-                <span className="font-heading font-bold text-gold-200">{quest.deadline}</span>
+                <span className="font-heading font-bold text-gold-200">{activeQuest.deadline}</span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-navy-400">Wizards Solved</span>
-                <span className="font-heading font-bold text-gold-200">{quest.solvedCount} Solved</span>
+                <span className="font-heading font-bold text-gold-200">{activeQuest.solvedCount} Solved</span>
               </div>
 
               <div className="flex items-center justify-between">
                 <span className="text-navy-400">Submission Type</span>
-                <span className="font-heading font-bold text-gold-200 capitalize">{quest.submissionType}</span>
+                <span className="font-heading font-bold text-gold-200 capitalize">{activeQuest.submissionType}</span>
               </div>
             </div>
 
@@ -199,7 +215,7 @@ export default function QuestDetailPage({ params }: PageProps) {
                 className="btn-secondary-wizard w-full py-3 text-xs uppercase tracking-wider opacity-60 cursor-not-allowed flex items-center justify-center gap-2"
               >
                 <Lock className="w-4 h-4" />
-                Unlocks on {quest.unlockDate}
+                Unlocks on {activeQuest.unlockDate}
               </button>
             ) : (
               <button
@@ -241,7 +257,7 @@ export default function QuestDetailPage({ params }: PageProps) {
       {/* Submission Modal */}
       {showSubmissionModal && (
         <SubmissionModal
-          quest={quest}
+          quest={activeQuest}
           isOpen={showSubmissionModal}
           onClose={() => setShowSubmissionModal(false)}
         />
