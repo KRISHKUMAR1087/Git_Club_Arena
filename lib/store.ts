@@ -1,8 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { QUESTS_DATA, Quest, ALL_BADGES, Badge } from './mockData';
-import { xpForLevel } from './rpg';
+import { QUESTS_DATA, Quest, ALL_BADGES } from './mockData';
 
 export interface UserSubmission {
   questId: string;
@@ -16,9 +15,12 @@ export interface UserSubmission {
 }
 
 export interface UserState {
+  isLoggedIn: boolean;
   wizardName: string;
+  email: string;
   teamName: string;
   house: 'Gryffindor' | 'Ravenclaw' | 'Slytherin' | 'Hufflepuff';
+  bio: string;
   points: number;
   streak: number;
   submissions: Record<string, UserSubmission>;
@@ -28,12 +30,15 @@ export interface UserState {
   secretChamberUnlocked: boolean;
 }
 
-const STORAGE_KEY = 'git_club_arena_user_state_v1';
+const STORAGE_KEY = 'git_club_arena_user_state_v2';
 
 const INITIAL_STATE: UserState = {
+  isLoggedIn: true,
   wizardName: 'First Year Wizard',
+  email: 'wizard.wizardry@charusat.edu.in',
   teamName: 'CSPIT Wizardry 101',
   house: 'Gryffindor',
+  bio: 'First year engineering wizard at CSPIT CHARUSAT. Solving algorithms and crafting web apps for the Git Club Treasure Hunt.',
   points: 350,
   streak: 3,
   submissions: {
@@ -104,13 +109,31 @@ export function useArenaStore() {
     }
   };
 
-  const updateProfile = (name: string, team: string, house: UserState['house']) => {
-    const updated = {
+  const login = (name: string, email: string, team: string, house: UserState['house']) => {
+    const updated: UserState = {
       ...state,
-      wizardName: name,
-      teamName: team,
+      isLoggedIn: true,
+      wizardName: name || 'First Year Wizard',
+      email: email || 'wizard@charusat.edu.in',
+      teamName: team || 'CSPIT Wizardry 101',
       house,
       isOnboarded: true
+    };
+    saveState(updated);
+  };
+
+  const logout = () => {
+    const updated: UserState = {
+      ...state,
+      isLoggedIn: false
+    };
+    saveState(updated);
+  };
+
+  const updateProfileDetails = (details: { wizardName?: string; teamName?: string; house?: UserState['house']; bio?: string; email?: string }) => {
+    const updated: UserState = {
+      ...state,
+      ...details
     };
     saveState(updated);
   };
@@ -204,7 +227,6 @@ export function useArenaStore() {
     saveState(INITIAL_STATE);
   };
 
-  // Level calculation helper
   const level = calculateLevel(state.points);
   const currentXpInLevel = state.points % 200;
   const xpForNextLevel = 200;
@@ -215,7 +237,9 @@ export function useArenaStore() {
     state,
     level,
     levelProgress,
-    updateProfile,
+    login,
+    logout,
+    updateProfileDetails,
     setQuestDraft,
     submitQuest,
     unlockSecretChamber,

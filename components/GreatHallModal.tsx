@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, RotateCcw, Save, ShieldCheck, UserCheck } from 'lucide-react';
+import { X, RotateCcw, Save, ShieldCheck } from 'lucide-react';
 import { useArenaStore } from '@/lib/store';
 import { soundManager } from '@/lib/audio';
 
@@ -12,7 +12,7 @@ interface GreatHallModalProps {
 }
 
 export default function GreatHallModal({ isOpen, onClose }: GreatHallModalProps) {
-  const { state, updateProfile, resetDemoData } = useArenaStore();
+  const { state, updateProfileDetails, resetDemoData } = useArenaStore();
   const [name, setName] = useState(state.wizardName);
   const [team, setTeam] = useState(state.teamName);
   const [house, setHouse] = useState(state.house);
@@ -24,7 +24,7 @@ export default function GreatHallModal({ isOpen, onClose }: GreatHallModalProps)
     e.preventDefault();
     if (!name.trim()) return;
     soundManager.playSaveSound();
-    updateProfile(name.trim(), team.trim() || 'CSPIT Wizardry 101', house);
+    updateProfileDetails({ wizardName: name.trim(), teamName: team.trim() || 'CSPIT Wizardry 101', house });
     onClose();
   };
 

@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Cinzel:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -8,8 +8,8 @@
   --color-bg-main: #05070f;
   --color-bg-card: #0b1226;
   --color-bg-card-alt: #0f172a;
-  --color-border: rgba(212, 166, 58, 0.25);
-  --color-border-subtle: rgba(212, 166, 58, 0.12);
+  --color-border: rgba(212, 166, 58, 0.2);
+  --color-border-subtle: rgba(212, 166, 58, 0.1);
   --color-text-gold: #f3d27a;
   --color-text-parchment: #e8d9b0;
   --color-text-muted: #94a3b8;
@@ -27,15 +27,13 @@
     color: #e2e8f0;
     -webkit-font-smoothing: antialiased;
     background-image: 
-      radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.9) 0%, rgba(5, 7, 15, 1) 80%),
-      radial-gradient(circle at 10% 40%, rgba(59, 130, 246, 0.04) 0%, transparent 40%),
-      radial-gradient(circle at 90% 70%, rgba(212, 166, 58, 0.04) 0%, transparent 40%);
+      radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.95) 0%, rgba(5, 7, 15, 1) 85%);
     background-attachment: fixed;
     min-height: 100vh;
   }
 
   h1, h2, h3, h4, .font-heading {
-    font-family: 'Cinzel', 'Cinzel Decorative', Georgia, serif;
+    font-family: 'Cinzel', Georgia, serif;
     letter-spacing: 0.02em;
   }
 
@@ -54,7 +52,7 @@
   }
   ::-webkit-scrollbar-thumb {
     background: #171f38;
-    border: 1px solid rgba(212, 166, 58, 0.3);
+    border: 1px solid rgba(212, 166, 58, 0.25);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
@@ -63,76 +61,80 @@
 }
 
 @layer components {
-  /* Parchment Scroll Card */
+  /* Parchment Scroll Card - Elegant Matte Gothic Style */
   .parchment-card {
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.95) 0%, rgba(11, 18, 38, 0.98) 100%);
-    border: 1px solid rgba(212, 166, 58, 0.25);
+    background: #0b1226;
+    border: 1px solid rgba(212, 166, 58, 0.2);
     border-radius: 1rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), inset 0 1px 1px rgba(243, 210, 122, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(12px);
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s ease-in-out;
   }
 
   .parchment-card:hover {
-    border-color: rgba(243, 210, 122, 0.6);
-    box-shadow: 0 12px 35px rgba(212, 166, 58, 0.2), inset 0 1px 1px rgba(243, 210, 122, 0.3);
+    border-color: rgba(212, 166, 58, 0.45);
     transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
   }
 
+  /* Matte Gold Heading - No Harsh Neon */
   .gold-heading {
-    background: linear-gradient(135deg, #fff2c6 0%, #f3d27a 40%, #d4a63a 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
+    color: #f3d27a;
+    font-weight: 800;
   }
 
   .btn-wizard {
-    background: linear-gradient(135deg, #d4a63a 0%, #b58726 100%);
+    background: #d4a63a;
     color: #05070f;
     font-family: 'Cinzel', serif;
     font-weight: 700;
     padding: 0.75rem 1.75rem;
     border-radius: 0.75rem;
     border: 1px solid #f3d27a;
-    box-shadow: 0 4px 15px rgba(212, 166, 58, 0.3);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.2s ease-in-out;
     display: inline-flex;
-    items-center: center;
+    align-items: center;
     justify-content: center;
     gap: 0.5rem;
+    box-shadow: 0 4px 12px rgba(212, 166, 58, 0.2);
   }
 
   .btn-wizard:hover {
-    background: linear-gradient(135deg, #f3d27a 0%, #d4a63a 100%);
-    box-shadow: 0 6px 22px rgba(212, 166, 58, 0.5);
+    background: #f3d27a;
+    color: #05070f;
+    box-shadow: 0 6px 18px rgba(212, 166, 58, 0.35);
     transform: translateY(-1px);
   }
 
   .btn-wizard:active {
-    transform: scale(0.97);
+    transform: scale(0.98);
   }
 
   .btn-secondary-wizard {
-    background: rgba(23, 31, 56, 0.8);
+    background: #171f38;
     color: #f3d27a;
     font-family: 'Cinzel', serif;
     font-weight: 600;
     padding: 0.75rem 1.5rem;
     border-radius: 0.75rem;
-    border: 1px solid rgba(212, 166, 58, 0.3);
-    transition: all 0.2s ease;
+    border: 1px solid rgba(212, 166, 58, 0.25);
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
   }
 
   .btn-secondary-wizard:hover {
     border-color: #f3d27a;
-    background: rgba(30, 41, 75, 0.9);
-    box-shadow: 0 0 15px rgba(212, 166, 58, 0.2);
+    background: #1e294b;
+    color: #fff2c6;
   }
 }
 
 /* Lightning Bolt Divider SVG helper */
 .lightning-divider {
-  background: linear-gradient(90deg, transparent 0%, rgba(212, 166, 58, 0.5) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(212, 166, 58, 0.35) 50%, transparent 100%);
   height: 1px;
   width: 100%;
 }
