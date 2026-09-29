@@ -5,19 +5,28 @@ export type QuestStatus = 'active' | 'upcoming' | 'completed';
 export interface Quest {
   id: string;
   title: string;
+  shortDescription?: string;
+  fullDescription?: string;
+  description: string;
   category: QuestCategory;
   difficulty: QuestDifficulty;
   difficultyLabel: 'Easy' | 'Medium' | 'Hard';
   points: number;
+  xpReward?: number;
   status: QuestStatus;
+  startDate?: string;
   unlockDate?: string;
   deadline: string;
-  description: string;
-  codeSnippet?: string;
-  snippetLanguage?: string;
   requirements: string[];
   rules: string[];
+  codeSnippet?: string;
+  snippetLanguage?: string;
   submissionType: 'github' | 'demo' | 'snippet';
+  tags?: string[];
+  badgeReward?: string;
+  maxTeamSize?: number;
+  hint?: string;
+  isSecret?: boolean;
   solvedCount: number;
   recommendedFor?: string;
 }
@@ -48,14 +57,19 @@ export const QUESTS_DATA: Quest[] = [
   {
     id: 'quest-sorting-hat',
     title: 'The Sorting Hat Algorithm',
+    shortDescription: 'Assign wizard students to house chambers deterministically.',
+    fullDescription: 'Write a function that takes a wizard student profile (traits, ambitions, courage level, wisdom rating) and deterministically assigns them to one of four House Chambers (Gryffindor, Ravenclaw, Slytherin, Hufflepuff) with detailed breakdown scores.',
+    description: 'Write a function that takes a wizard student profile (traits, ambitions, courage level, wisdom rating) and deterministically assigns them to one of four House Chambers (Gryffindor, Ravenclaw, Slytherin, Hufflepuff) with detailed breakdown scores.',
     category: 'Coding',
     difficulty: 'Adept',
     difficultyLabel: 'Medium',
     points: 175,
+    xpReward: 175,
+    maxTeamSize: 3,
+    tags: ['algorithms', 'beginner-friendly'],
+    badgeReward: 'sorting-hat-champion',
     status: 'active',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Write a function that takes a wizard student profile (traits, ambitions, courage level, wisdom rating) and deterministically assigns them to one of four House Chambers (Gryffindor, Ravenclaw, Slytherin, Hufflepuff) with detailed breakdown scores.',
     codeSnippet: `// Sorting Hat Core Contract
 interface WizardTrait {
   courage: number;   // 1 - 100
@@ -89,14 +103,17 @@ function sortWizard(traits: WizardTrait): { house: string; confidence: number } 
   {
     id: 'quest-debug-cauldron',
     title: 'Debug the Potion Cauldron',
+    shortDescription: 'Fix memory leaks and race conditions in brewing pipeline.',
+    description: 'A rogue spell has corrupted the potion brewing state machine! Fix the memory leaks and race conditions in the brew pipeline before the cauldron overflows.',
     category: 'Coding',
     difficulty: 'Apprentice',
     difficultyLabel: 'Easy',
     points: 100,
+    xpReward: 100,
+    maxTeamSize: 3,
+    tags: ['debugging', 'async'],
     status: 'active',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'A rogue spell has corrupted the potion brewing state machine! Fix the memory leaks and race conditions in the brew pipeline before the cauldron overflows.',
     codeSnippet: `async function brewFelixFelicis(ingredients: string[]) {
   let temperature = 100;
   // BUG: Unhandled promise rejection causes cauldron overflow!
@@ -124,14 +141,18 @@ function sortWizard(traits: WizardTrait): { house: string; confidence: number } 
   {
     id: 'quest-marauders-map',
     title: 'Build the Marauder\'s Map',
+    shortDescription: 'Interactive responsive SVG map visualizing footstep trails.',
+    description: 'Craft a responsive, interactive web page visualizing real-time footsteps moving across a wizard castle map layout using CSS animations and dynamic SVG coordinates.',
     category: 'Web',
     difficulty: 'Archmage',
     difficultyLabel: 'Hard',
     points: 300,
+    xpReward: 300,
+    maxTeamSize: 3,
+    tags: ['frontend', 'svg-animation'],
+    badgeReward: 'archmage-slayer',
     status: 'active',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Craft a responsive, interactive web page visualizing real-time footsteps moving across a wizard castle map layout using CSS animations and dynamic SVG coordinates.',
     codeSnippet: `<div class="marauders-map-container">
   <!-- Footsteps path track -->
   <svg class="footstep-trail" viewBox="0 0 800 600">
@@ -158,14 +179,17 @@ function sortWizard(traits: WizardTrait): { house: string; confidence: number } 
   {
     id: 'quest-owl-post-ui',
     title: 'Design the Owl Post Dispatch UI',
+    shortDescription: 'UI mockup for selection and tracking of carrier owls.',
+    description: 'Create a UI layout mockup or live component for the Owl Mail Dispatcher. Users can select carrier owls (Speed, Endurance, Stealth), attach enchanted scroll packages, and track delivery progress across the kingdom.',
     category: 'Design',
     difficulty: 'Adept',
     difficultyLabel: 'Medium',
     points: 180,
+    xpReward: 180,
+    maxTeamSize: 3,
+    tags: ['ui-design', 'figma'],
     status: 'active',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Create a UI layout mockup or live component for the Owl Mail Dispatcher. Users can select carrier owls (Speed, Endurance, Stealth), attach enchanted scroll packages, and track delivery progress across the kingdom.',
     requirements: [
       'Include Owl Selection Cards with status indicators (Available, In-Flight, Resting)',
       'Enchanted package weight & distance calculator UI',
@@ -182,14 +206,17 @@ function sortWizard(traits: WizardTrait): { house: string; confidence: number } 
   {
     id: 'quest-git-merge-duel',
     title: 'Git Spells: Merge Conflict Duel',
+    shortDescription: 'Resolve 3 git merge conflicts and rebase commit history.',
+    description: 'Two wizards committed divergent branches to the main Spellbook repo! Resolve 3 complex git merge conflicts, clean git history using rebase, and sign your commit with GPG/SSH key.',
     category: 'Git',
     difficulty: 'Adept',
     difficultyLabel: 'Medium',
     points: 200,
+    xpReward: 200,
+    maxTeamSize: 3,
+    tags: ['git', 'rebase'],
     status: 'active',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Two wizards committed divergent branches to the main Spellbook repo! Resolve 3 complex git merge conflicts, clean git history using rebase, and sign your commit with GPG/SSH key.',
     codeSnippet: `<<<<<<< HEAD
 const spell = "Expelliarmus"; // Main branch defense
 =======
@@ -212,14 +239,16 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-yule-ball-poster',
     title: 'Poster for the Yule Ball',
+    shortDescription: 'Design an enchanted poster banner for CHARUSAT Yule Ball.',
+    description: 'Design a banner / flyer UI layout for the upcoming CHARUSAT Wizard Yule Ball event celebrating first-year wizards.',
     category: 'Creative',
     difficulty: 'Apprentice',
     difficultyLabel: 'Easy',
     points: 120,
+    xpReward: 120,
+    maxTeamSize: 3,
     status: 'completed',
     deadline: 'Sept 29, 2026 • 11:59 PM',
-    description:
-      'Design a banner / flyer UI layout for the upcoming CHARUSAT Wizard Yule Ball event celebrating first-year wizards.',
     requirements: [
       'Includes event date, venue, dress code, and musical lineup',
       'Gothic wizard aesthetic with ambient lighting effect',
@@ -235,15 +264,18 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-polyjuice-ast',
     title: 'Polyjuice Compiler: AST Syntax Transformer',
+    shortDescription: 'Parse custom wizard script syntax into JS AST nodes.',
+    description: 'Parse custom Wizard Script syntax (e.g. `CAST Lumos WHEN dark`) into valid JavaScript Abstract Syntax Tree nodes and evaluate runtime results.',
     category: 'Coding',
     difficulty: 'Archmage',
     difficultyLabel: 'Hard',
     points: 350,
+    xpReward: 350,
+    maxTeamSize: 3,
     status: 'upcoming',
     unlockDate: 'Sept 30, 2026 • 10:00 AM',
+    startDate: 'Sept 30, 2026 • 10:00 AM',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Parse custom Wizard Script syntax (e.g. `CAST Lumos WHEN dark`) into valid JavaScript Abstract Syntax Tree nodes and evaluate runtime results.',
     requirements: [
       'Build Lexer/Tokenizer for spell keywords',
       'Construct AST parser tree',
@@ -258,15 +290,18 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-spellbook-ui',
     title: 'Spellbook Component Library',
+    shortDescription: 'Design 4 reusable React components for wizard apps.',
+    description: 'Design 4 reusable React components for wizard apps: RuneButton, ScrollCard, ManaProgressBar, and WandTooltip.',
     category: 'Web',
     difficulty: 'Adept',
     difficultyLabel: 'Medium',
     points: 220,
+    xpReward: 220,
+    maxTeamSize: 3,
     status: 'upcoming',
     unlockDate: 'Sept 30, 2026 • 11:00 AM',
+    startDate: 'Sept 30, 2026 • 11:00 AM',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Design 4 reusable React components for wizard apps: RuneButton, ScrollCard, ManaProgressBar, and WandTooltip.',
     requirements: [
       'TypeScript prop types',
       'Full dark theme styling with Tailwind',
@@ -281,15 +316,18 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-dark-arts-cli',
     title: 'Dark Arts Cyber Defence CLI',
+    shortDescription: 'CLI scanner for secret keys and unencrypted spell runes.',
+    description: 'Build a CLI tool that scans codebases for hardcoded secret keys, unencrypted spell runes, and vulnerable dependencies.',
     category: 'Coding',
     difficulty: 'Archmage',
     difficultyLabel: 'Hard',
     points: 300,
+    xpReward: 300,
+    maxTeamSize: 3,
     status: 'upcoming',
     unlockDate: 'Sept 30, 2026 • 01:00 PM',
+    startDate: 'Sept 30, 2026 • 01:00 PM',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Build a CLI tool that scans codebases for hardcoded secret keys, unencrypted spell runes, and vulnerable dependencies.',
     requirements: [
       'Node.js or Python CLI binary',
       'Scans directory recursively with regex rules',
@@ -304,14 +342,16 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-triwizard-podium',
     title: 'Triwizard Tournament Score Tracker',
+    shortDescription: 'Real-time leaderboard widget tracking champions across 3 tasks.',
+    description: 'Create a real-time updating leaderboard widget tracking champions across 3 tasks with score sorting and badges.',
     category: 'Web',
     difficulty: 'Apprentice',
     difficultyLabel: 'Easy',
     points: 130,
+    xpReward: 130,
+    maxTeamSize: 3,
     status: 'completed',
     deadline: 'Sept 28, 2026 • 08:00 PM',
-    description:
-      'Create a real-time updating leaderboard widget tracking champions across 3 tasks with score sorting and badges.',
     requirements: [
       'Sort by total score',
       'Highlight top 3 champions with gold, silver, bronze borders',
@@ -326,15 +366,20 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-chamber-keys',
     title: 'Chamber of Secret Keys: AES Cipher',
+    shortDescription: 'Decrypt 3 cipher scrolls hidden in the secret chamber vault.',
+    description: 'Decrypt 3 enchanted cipher scrolls hidden inside the vault using AES-256-GCM decryption algorithms.',
     category: 'Coding',
     difficulty: 'Archmage',
     difficultyLabel: 'Hard',
     points: 280,
+    xpReward: 280,
+    maxTeamSize: 3,
+    isSecret: true,
+    badgeReward: 'secret-chamber-finder',
     status: 'upcoming',
     unlockDate: 'Sept 30, 2026 • 02:00 PM',
+    startDate: 'Sept 30, 2026 • 02:00 PM',
     deadline: 'Sept 30, 2026 • 04:20 PM',
-    description:
-      'Decrypt 3 enchanted cipher scrolls hidden inside the vault using AES-256-GCM decryption algorithms.',
     requirements: [
       'Decrypt payload with provided passphrase key',
       'Verify SHA-256 hash checksum',
@@ -349,14 +394,16 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-floo-network',
     title: 'Floo Network Shortest Path Algorithm',
+    shortDescription: 'Find optimal floo travel route between fireplace graph nodes.',
+    description: 'Find the fastest travel route between 10 wizard fireplaces using Dijkstra\'s shortest path graph algorithm.',
     category: 'Coding',
     difficulty: 'Adept',
     difficultyLabel: 'Medium',
     points: 190,
+    xpReward: 190,
+    maxTeamSize: 3,
     status: 'completed',
     deadline: 'Sept 28, 2026 • 06:00 PM',
-    description:
-      'Find the fastest travel route between 10 wizard fireplaces using Dijkstra\'s shortest path graph algorithm.',
     requirements: [
       'Build weighted graph of fireplace connections',
       'Calculate optimal floo powder cost path',
@@ -371,14 +418,16 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-time-turner',
     title: 'Hermione\'s Time-Turner Scheduler',
+    shortDescription: 'Calendar timeline handling parallel overlapping class schedules.',
+    description: 'Build a interactive calendar timeline component that handles overlapping wizard classes across parallel time loops.',
     category: 'Web',
     difficulty: 'Adept',
     difficultyLabel: 'Medium',
     points: 210,
+    xpReward: 210,
+    maxTeamSize: 3,
     status: 'completed',
     deadline: 'Sept 27, 2026 • 09:00 PM',
-    description:
-      'Build a interactive calendar timeline component that handles overlapping wizard classes across parallel time loops.',
     requirements: [
       'Visualize overlapping time blocks cleanly',
       'Conflict detection alert banner',
@@ -393,14 +442,16 @@ const spell = "Avada Kedavra"; // Dark arts attempt
   {
     id: 'quest-snitch-micro',
     title: 'Golden Snitch Micro-Interactions',
+    shortDescription: 'Flying snitch wing animations and hover escape movements.',
+    description: 'Design CSS/SVG flying snitch wing hover animations and interactive click feedback state.',
     category: 'Creative',
     difficulty: 'Apprentice',
     difficultyLabel: 'Easy',
     points: 110,
+    xpReward: 110,
+    maxTeamSize: 3,
     status: 'completed',
     deadline: 'Sept 26, 2026 • 05:00 PM',
-    description:
-      'Design CSS/SVG flying snitch wing hover animations and interactive click feedback state.',
     requirements: [
       'Continuous fluttering wing keyframe animation',
       'Interactive hover escape movement',

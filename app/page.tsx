@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Sparkles, Trophy, Calendar, MapPin, Users, ArrowRight, KeyRound, ShieldCheck, Flame, ExternalLink } from 'lucide-react';
+import { Sparkles, Trophy, Calendar, MapPin, Users, ArrowRight, KeyRound, ShieldCheck, Flame, ExternalLink, BookOpen, FileText, Wand2 } from 'lucide-react';
 import CastleSkyline from '@/components/CastleSkyline';
 import { QuestCard, LightningDivider } from '@/components/ParchmentCard';
 import { QUESTS_DATA, MOCK_PARTICIPANTS } from '@/lib/mockData';
@@ -85,6 +85,80 @@ export default function HomePage() {
             <Link href="/leaderboard" className="btn-secondary-wizard text-xs uppercase tracking-wider py-3 px-6">
               <span>View Hall of Wizards</span>
             </Link>
+          </div>
+        </div>
+
+        {/* How It Works - 4 Step Visual Workflow */}
+        <div className="py-4">
+          <div className="text-center mb-8">
+            <h2 className="text-xl font-heading font-bold gold-heading tracking-wide uppercase">How The Arena Works</h2>
+            <p className="text-xs text-navy-400 mt-1">Four simple steps from novice spellcaster to legendary wizard</p>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {/* Step 1 */}
+            <div className="parchment-card p-5 relative flex flex-col justify-between group hover:border-gold-500/60 transition-colors">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono font-bold text-gold-400/80 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/20">01</span>
+                <div className="p-2.5 bg-navy-900 border border-gold-500/30 rounded-xl text-gold-400 group-hover:scale-110 transition-transform">
+                  <BookOpen className="w-5 h-5" />
+                </div>
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-gold-200 text-sm mb-1">1. Browse Quests</h3>
+                <p className="text-xs text-navy-300 leading-relaxed">
+                  Explore active, upcoming, and completed challenges across Coding, Web, Design, and Git.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 2 */}
+            <div className="parchment-card p-5 relative flex flex-col justify-between group hover:border-gold-500/60 transition-colors">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono font-bold text-gold-400/80 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/20">02</span>
+                <div className="p-2.5 bg-navy-900 border border-gold-500/30 rounded-xl text-gold-400 group-hover:scale-110 transition-transform">
+                  <FileText className="w-5 h-5" />
+                </div>
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-gold-200 text-sm mb-1">2. Study Requirements</h3>
+                <p className="text-xs text-navy-300 leading-relaxed">
+                  Read full problem specs, inspect parchment code snippets, rules, and requirement checklists.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 3 */}
+            <div className="parchment-card p-5 relative flex flex-col justify-between group hover:border-gold-500/60 transition-colors">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono font-bold text-gold-400/80 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/20">03</span>
+                <div className="p-2.5 bg-navy-900 border border-gold-500/30 rounded-xl text-gold-400 group-hover:scale-110 transition-transform">
+                  <Wand2 className="w-5 h-5" />
+                </div>
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-gold-200 text-sm mb-1">3. Cast & Submit</h3>
+                <p className="text-xs text-navy-300 leading-relaxed">
+                  Submit your GitHub repo or live solution URL for Sorting Hat automated verification.
+                </p>
+              </div>
+            </div>
+
+            {/* Step 4 */}
+            <div className="parchment-card p-5 relative flex flex-col justify-between group hover:border-gold-500/60 transition-colors">
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-xs font-mono font-bold text-gold-400/80 bg-gold-500/10 px-2.5 py-0.5 rounded-full border border-gold-500/20">04</span>
+                <div className="p-2.5 bg-navy-900 border border-gold-500/30 rounded-xl text-gold-400 group-hover:scale-110 transition-transform">
+                  <Trophy className="w-5 h-5" />
+                </div>
+              </div>
+              <div>
+                <h3 className="font-heading font-bold text-gold-200 text-sm mb-1">4. Climb Leaderboard</h3>
+                <p className="text-xs text-navy-300 leading-relaxed">
+                  Earn House Points, gain XP, unlock rare wizard badges, and rank on the Hall of Wizards.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 

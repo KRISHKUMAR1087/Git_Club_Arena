@@ -1,44 +1,53 @@
-@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-bg-main: #05070f;
-  --color-bg-card: #0b1226;
-  --color-bg-card-alt: #0f172a;
-  --color-border: rgba(212, 166, 58, 0.2);
-  --color-border-subtle: rgba(212, 166, 58, 0.1);
-  --color-text-gold: #f3d27a;
-  --color-text-parchment: #e8d9b0;
-  --color-text-muted: #94a3b8;
+  --color-bg-main: #060a17;
+  --color-bg-card: #0f182e;
+  --color-bg-card-alt: #162242;
+  --color-border: rgba(245, 158, 11, 0.25);
+  --color-text-gold: #fde047;
+  --color-text-parchment: #fef08a;
+  --color-text-muted: #cbd5e1;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
+    font-size: 105%;
   }
 
   body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #05070f;
-    color: #e2e8f0;
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #060a17;
+    color: #f1f5f9;
     -webkit-font-smoothing: antialiased;
     background-image: 
-      radial-gradient(circle at 50% 0%, rgba(15, 23, 42, 0.95) 0%, rgba(5, 7, 15, 1) 85%);
+      radial-gradient(circle at 50% 0%, rgba(30, 41, 59, 0.7) 0%, rgba(6, 10, 23, 1) 90%);
     background-attachment: fixed;
     min-height: 100vh;
   }
 
-  h1, h2, h3, h4, .font-heading {
-    font-family: 'Cinzel', Georgia, serif;
-    letter-spacing: 0.02em;
+  h1, h2, h3, h4 {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.01em;
+    font-weight: 800;
+  }
+
+  .font-heading {
+    font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
+  }
+
+  .font-cinzel {
+    font-family: 'Cinzel', serif;
   }
 
   *:focus-visible {
-    outline: 2px solid #d4a63a;
+    outline: 2px solid #f59e0b;
     outline-offset: 2px;
     border-radius: 8px;
   }
@@ -48,61 +57,64 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #05070f;
+    background: #060a17;
   }
   ::-webkit-scrollbar-thumb {
-    background: #171f38;
-    border: 1px solid rgba(212, 166, 58, 0.25);
+    background: #1e293b;
+    border: 1px solid rgba(245, 158, 11, 0.3);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #d4a63a;
+    background: #f59e0b;
   }
 }
 
 @layer components {
-  /* Parchment Scroll Card - Elegant Matte Gothic Style */
+  /* High-Contrast Matte Parchment Card */
   .parchment-card {
-    background: #0b1226;
-    border: 1px solid rgba(212, 166, 58, 0.2);
-    border-radius: 1rem;
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+    background: #0f182e;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     backdrop-filter: blur(12px);
-    transition: all 0.25s ease-in-out;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .parchment-card:hover {
-    border-color: rgba(212, 166, 58, 0.45);
+    border-color: rgba(245, 158, 11, 0.5);
     transform: translateY(-2px);
-    box-shadow: 0 14px 30px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8);
   }
 
-  /* Matte Gold Heading - No Harsh Neon */
+  /* High-Legibility Gold Heading */
   .gold-heading {
-    color: #f3d27a;
+    color: #fde047;
     font-weight: 800;
+    letter-spacing: -0.01em;
   }
 
+  /* Primary High-Contrast Wizard Button */
   .btn-wizard {
-    background: #d4a63a;
-    color: #05070f;
-    font-family: 'Cinzel', serif;
-    font-weight: 700;
+    background: #f59e0b;
+    color: #060a17;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.875rem;
     padding: 0.75rem 1.75rem;
-    border-radius: 0.75rem;
-    border: 1px solid #f3d27a;
+    border-radius: 0.875rem;
+    border: 1px solid #fde047;
     transition: all 0.2s ease-in-out;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    box-shadow: 0 4px 12px rgba(212, 166, 58, 0.2);
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
   }
 
   .btn-wizard:hover {
-    background: #f3d27a;
-    color: #05070f;
-    box-shadow: 0 6px 18px rgba(212, 166, 58, 0.35);
+    background: #fbbf24;
+    color: #060a17;
+    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
     transform: translateY(-1px);
   }
 
@@ -110,14 +122,16 @@
     transform: scale(0.98);
   }
 
+  /* Secondary Button */
   .btn-secondary-wizard {
-    background: #171f38;
-    color: #f3d27a;
-    font-family: 'Cinzel', serif;
-    font-weight: 600;
+    background: #1e293b;
+    color: #fde047;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 0.875rem;
     padding: 0.75rem 1.5rem;
-    border-radius: 0.75rem;
-    border: 1px solid rgba(212, 166, 58, 0.25);
+    border-radius: 0.875rem;
+    border: 1px solid rgba(245, 158, 11, 0.3);
     transition: all 0.2s ease-in-out;
     display: inline-flex;
     align-items: center;
@@ -126,15 +140,15 @@
   }
 
   .btn-secondary-wizard:hover {
-    border-color: #f3d27a;
-    background: #1e294b;
-    color: #fff2c6;
+    border-color: #fde047;
+    background: #334155;
+    color: #ffffff;
   }
 }
 
 /* Lightning Bolt Divider SVG helper */
 .lightning-divider {
-  background: linear-gradient(90deg, transparent 0%, rgba(212, 166, 58, 0.35) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.4) 50%, transparent 100%);
   height: 1px;
   width: 100%;
 }

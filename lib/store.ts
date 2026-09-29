@@ -5,13 +5,16 @@ import { QUESTS_DATA, Quest } from './mockData';
 
 export interface UserSubmission {
   questId: string;
+  userId?: string;
   githubUrl?: string;
   demoUrl?: string;
   notes?: string;
   codeSnippet?: string;
   submittedAt: string;
+  completedAt?: string;
+  attempts?: number;
   pointsEarned: number;
-  status: 'In Progress' | 'Submitted' | 'Completed';
+  status: 'Not Started' | 'In Progress' | 'Submitted' | 'Completed';
 }
 
 export interface UserState {
@@ -47,6 +50,8 @@ const INITIAL_STATE: UserState = {
       questId: 'quest-yule-ball',
       demoUrl: 'https://yule-ball-poster.vercel.app',
       submittedAt: 'Sept 29, 2026',
+      completedAt: 'Sept 29, 2026',
+      attempts: 1,
       pointsEarned: 120,
       status: 'Completed'
     },
@@ -54,12 +59,16 @@ const INITIAL_STATE: UserState = {
       questId: 'quest-triwizard-podium',
       demoUrl: 'https://triwizard-podium.demo.dev',
       submittedAt: 'Sept 28, 2026',
+      completedAt: 'Sept 28, 2026',
+      attempts: 1,
       pointsEarned: 130,
       status: 'Completed'
     },
     'quest-debug-cauldron': {
       questId: 'quest-debug-cauldron',
       submittedAt: 'Sept 30, 2026',
+      completedAt: 'Sept 30, 2026',
+      attempts: 2,
       pointsEarned: 100,
       status: 'Completed'
     },
@@ -67,6 +76,7 @@ const INITIAL_STATE: UserState = {
       questId: 'quest-sorting-hat',
       githubUrl: 'https://github.com/charusat/sorting-hat-algo',
       submittedAt: 'Sept 30, 2026',
+      attempts: 1,
       pointsEarned: 0,
       status: 'In Progress'
     }
@@ -152,6 +162,7 @@ export function useArenaStore() {
     const existing = state.submissions[questId] || {
       questId,
       submittedAt: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+      attempts: 0,
       pointsEarned: 0,
       status: 'In Progress'
     };
@@ -159,6 +170,7 @@ export function useArenaStore() {
     const updatedSubmission: UserSubmission = {
       ...existing,
       ...details,
+      attempts: (existing.attempts || 0) + 1,
       status: 'In Progress'
     };
 
@@ -176,13 +188,16 @@ export function useArenaStore() {
     quest: Quest,
     details: { githubUrl?: string; demoUrl?: string; notes?: string; codeSnippet?: string }
   ) => {
-    const isAlreadyCompleted = state.submissions[quest.id]?.status === 'Completed';
+    const existing = state.submissions[quest.id];
+    const isAlreadyCompleted = existing?.status === 'Completed';
     const pointsAwarded = isAlreadyCompleted ? 0 : quest.points;
 
     const newSubmission: UserSubmission = {
       questId: quest.id,
       ...details,
       submittedAt: 'Just now',
+      completedAt: 'Just now',
+      attempts: (existing?.attempts || 0) + 1,
       pointsEarned: quest.points,
       status: 'Completed'
     };

@@ -14,7 +14,7 @@ export default function CastleSkyline() {
 
       {/* Moon SVG in top right */}
       <div className="absolute top-4 right-8 md:right-16 opacity-80 pointer-events-none">
-        <svg className="w-16 h-16 md:w-24 md:h-24 text-gold-300 drop-shadow-[0_0_15px_rgba(243,210,122,0.4)]" viewBox="0 0 100 100" fill="currentColor">
+        <svg className="w-16 h-16 md:w-24 md:h-24 text-gold-400 drop-shadow-[0_0_15px_rgba(245,158,11,0.3)]" viewBox="0 0 100 100" fill="currentColor">
           <path d="M50 10 A 40 40 0 1 0 90 50 A 35 35 0 1 1 50 10 Z" />
         </svg>
       </div>
@@ -26,18 +26,18 @@ export default function CastleSkyline() {
             {/* Castle Towers & Battlements */}
             <path d="M0,200 L0,160 Q150,140 300,165 L320,130 L330,130 L330,120 L340,120 L340,130 L350,130 L350,110 L370,90 L390,110 L390,160 L420,160 L420,80 L430,80 L430,70 L440,70 L440,80 L450,80 L450,70 L460,70 L460,80 L470,80 L470,50 L485,30 L500,50 L500,160 L540,160 L540,100 L560,80 L580,100 L580,160 L620,160 L620,130 L630,130 L630,120 L640,120 L640,130 L650,130 L650,165 Q800,140 1000,170 L1000,200 Z" />
             {/* Soft Window Glows */}
-            <circle cx="485" cy="70" r="4" fill="#f3d27a" className="animate-pulse" />
-            <circle cx="370" cy="120" r="3" fill="#f3d27a" className="animate-pulse" />
-            <circle cx="560" cy="115" r="3" fill="#f3d27a" className="animate-pulse" />
+            <circle cx="485" cy="70" r="4" fill="#fde047" className="animate-pulse" />
+            <circle cx="370" cy="120" r="3" fill="#fde047" className="animate-pulse" />
+            <circle cx="560" cy="115" r="3" fill="#fde047" className="animate-pulse" />
           </svg>
         </div>
 
         {/* Poster Tagline Scroll Banner */}
-        <div className="inline-block relative bg-parchment-200/10 backdrop-blur-md border border-gold-500/40 px-6 py-3 rounded-2xl shadow-torch max-w-2xl">
-          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-navy-900 border border-gold-500/50 px-3 py-0.5 rounded-full text-[10px] font-heading text-gold-300 tracking-widest uppercase">
-            Official Event Quest Line
+        <div className="inline-block relative bg-navy-900/90 backdrop-blur-md border border-gold-500/40 px-6 py-3.5 rounded-2xl shadow-torch max-w-2xl">
+          <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-navy-950 border border-gold-500/50 px-3 py-0.5 rounded-full text-[10px] font-bold text-gold-300 tracking-widest uppercase">
+            Official Event Tagline
           </div>
-          <p className="font-heading text-base md:text-xl text-gold-300 italic tracking-wide">
+          <p className="font-bold text-base md:text-xl text-gold-300 tracking-wide leading-relaxed">
             &quot;Come and solve exciting code snippets to reveal where the secret chambers take you&quot;
           </p>
         </div>

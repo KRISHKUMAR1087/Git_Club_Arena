@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { Sparkles, Search, Filter, Lock, CheckCircle2, Flame, RefreshCw, PlusCircle } from 'lucide-react';
 import { QuestCard } from '@/components/ParchmentCard';
+import { SkeletonLoader } from '@/components/SkeletonLoader';
 import { useArenaStore } from '@/lib/store';
 
 export default function ChallengesPage() {
@@ -168,44 +169,46 @@ export default function ChallengesPage() {
       </div>
 
       {/* Quest Grid or Empty State */}
-      {filteredQuests.length > 0 ? (
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredQuests.map((quest) => (
-            <QuestCard
-              key={quest.id}
-              quest={quest}
-              userStatus={isMounted ? state.submissions[quest.id]?.status : 'Not Started'}
-            />
-          ))}
-        </div>
-      ) : (
-        <div className="parchment-card p-12 text-center space-y-4 max-w-lg mx-auto">
-          <div className="w-16 h-16 mx-auto rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-3xl">
-            📜
+      <SkeletonLoader skeletonType="quests">
+        {filteredQuests.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredQuests.map((quest) => (
+              <QuestCard
+                key={quest.id}
+                quest={quest}
+                userStatus={isMounted ? state.submissions[quest.id]?.status : 'Not Started'}
+              />
+            ))}
           </div>
-          <h3 className="text-xl font-heading font-bold gold-heading">No Matching Quests Found</h3>
-          <p className="text-xs text-navy-400">
-            No challenges match your current search query or filter parameters. Try broadening your criteria or create a custom quest!
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => {
-                setSearchQuery('');
-                setCategoryFilter('all');
-                setDifficultyFilter('all');
-                setActiveTab('active');
-              }}
-              className="btn-wizard py-2 px-4 text-xs uppercase tracking-wider"
-            >
-              Clear Filters
-            </button>
-            <Link href="/admin" className="btn-secondary-wizard py-2 px-4 text-xs uppercase tracking-wider">
-              Create New Quest
-            </Link>
+        ) : (
+          <div className="parchment-card p-12 text-center space-y-4 max-w-lg mx-auto">
+            <div className="w-16 h-16 mx-auto rounded-2xl bg-gold-500/20 border border-gold-500/40 flex items-center justify-center text-3xl">
+              📜
+            </div>
+            <h3 className="text-xl font-heading font-bold gold-heading">No Matching Quests Found</h3>
+            <p className="text-xs text-navy-400">
+              No challenges match your current search query or filter parameters. Try broadening your criteria or create a custom quest!
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={() => {
+                  setSearchQuery('');
+                  setCategoryFilter('all');
+                  setDifficultyFilter('all');
+                  setActiveTab('active');
+                }}
+                className="btn-wizard py-2 px-4 text-xs uppercase tracking-wider"
+              >
+                Clear Filters
+              </button>
+              <Link href="/admin" className="btn-secondary-wizard py-2 px-4 text-xs uppercase tracking-wider">
+                Create New Quest
+              </Link>
+            </div>
           </div>
-        </div>
-      )}
+        )}
+      </SkeletonLoader>
     </div>
   );
 }

@@ -6,6 +6,7 @@ import { Trophy, Users, Sparkles, Flame, Shield, Crown, User, CheckCircle2 } fro
 import { MOCK_PARTICIPANTS, Participant } from '@/lib/mockData';
 import { useArenaStore } from '@/lib/store';
 import { LightningDivider } from '@/components/ParchmentCard';
+import { SkeletonLoader } from '@/components/SkeletonLoader';
 
 export default function LeaderboardPage() {
   const { isMounted, state } = useArenaStore();
@@ -64,6 +65,7 @@ export default function LeaderboardPage() {
 
   return (
     <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
+      <SkeletonLoader skeletonType="leaderboard">
       {/* Header Title */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 rounded-full text-xs font-heading text-gold-300">
@@ -278,6 +280,7 @@ export default function LeaderboardPage() {
           {isMounted ? state.points : 350} HP
         </div>
       </div>
+      </SkeletonLoader>
     </div>
   );
 }

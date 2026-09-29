@@ -6,6 +6,7 @@ import { Sparkles, Flame, Shield, Award, CheckCircle2, ArrowRight, Activity, Zap
 import { useArenaStore } from '@/lib/store';
 import { QUESTS_DATA, ALL_BADGES } from '@/lib/mockData';
 import StatRadarChart from '@/components/StatRadarChart';
+import { SkeletonLoader } from '@/components/SkeletonLoader';
 
 export default function DashboardPage() {
   const { isMounted, state, level, levelProgress } = useArenaStore();
@@ -32,6 +33,7 @@ export default function DashboardPage() {
 
   return (
     <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
+      <SkeletonLoader skeletonType="dashboard">
       {/* Header Profile Summary Card */}
       <div className="parchment-card p-6 md:p-8 border-gold-500/40 relative">
         <div className="flex flex-col md:flex-row items-center justify-between gap-6">
@@ -250,6 +252,7 @@ export default function DashboardPage() {
           </div>
         </div>
       </div>
+      </SkeletonLoader>
     </div>
   );
 }
