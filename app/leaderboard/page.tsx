@@ -7,6 +7,7 @@ import { MOCK_PARTICIPANTS, Participant } from '@/lib/mockData';
 import { useArenaStore } from '@/lib/store';
 import { LightningDivider } from '@/components/ParchmentCard';
 import { SkeletonLoader } from '@/components/SkeletonLoader';
+import AuthGate from '@/components/AuthGate';
 
 export default function LeaderboardPage() {
   const { isMounted, state } = useArenaStore();
@@ -16,11 +17,11 @@ export default function LeaderboardPage() {
   const currentUserParticipant: Participant = {
     rank: 0,
     id: 'current-user-wizard',
-    name: isMounted ? state.wizardName : 'First Year Wizard',
-    team: isMounted ? state.teamName : 'CSPIT Wizardry 101',
+    name: isMounted ? state.wizardName : 'Wizard Apprentice',
+    team: isMounted ? state.teamName : 'Gryffindor Coders',
     house: isMounted ? state.house : 'Gryffindor',
     points: isMounted ? state.points : 350,
-    questsSolved: isMounted ? Object.values(state.submissions).filter((s) => s.status === 'Completed').length : 3,
+    questsSolved: isMounted ? Object.values(state.submissions).filter((s) => s.status === 'Completed').length : 1,
     streak: isMounted ? state.streak : 3,
     isCurrentUser: true,
   };
@@ -64,23 +65,27 @@ export default function LeaderboardPage() {
   const top3 = sortedList.slice(0, 3);
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
-      <SkeletonLoader skeletonType="leaderboard">
-      {/* Header Title */}
-      <div className="text-center space-y-3 max-w-2xl mx-auto">
-        <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 rounded-full text-xs font-heading text-gold-300">
-          <Trophy className="w-3.5 h-3.5 text-gold-400" />
-          <span>GIT CLUB ARENA • HALL OF WIZARDS</span>
+    <AuthGate
+      title="Hall of Wizards Access"
+      description="You must sign in to view the live rankings, compare House points, and climb the leaderboard."
+    >
+      <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
+        <SkeletonLoader skeletonType="leaderboard">
+        {/* Header Title */}
+        <div className="text-center space-y-3 max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 rounded-full text-xs font-heading font-bold text-gold-300">
+            <Trophy className="w-3.5 h-3.5 text-gold-400" />
+            <span>GIT CLUB ARENA • HALL OF WIZARDS</span>
+          </div>
+
+          <h1 className="text-3xl sm:text-5xl font-heading font-extrabold gold-heading">
+            HALL OF WIZARDS LEADERBOARD
+          </h1>
+
+          <p className="text-xs sm:text-sm text-navy-200">
+            Live rankings for wizard teams competing for House Points and wizard glory in the Challenge Arena.
+          </p>
         </div>
-
-        <h1 className="text-3xl sm:text-5xl font-heading font-extrabold gold-heading">
-          HALL OF WIZARDS LEADERBOARD
-        </h1>
-
-        <p className="text-xs sm:text-sm text-navy-300">
-          Live rankings for first-year wizard teams competing at CSPIT CHARUSAT Treasure Hunt.
-        </p>
-      </div>
 
       {/* Individual / Teams View Toggle */}
       <div className="flex justify-center">
@@ -282,5 +287,6 @@ export default function LeaderboardPage() {
       </div>
       </SkeletonLoader>
     </div>
+    </AuthGate>
   );
 }

@@ -6,9 +6,9 @@ import CursorEmberTrail from '@/components/CursorEmberTrail';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Git Club Challenge Arena | CSPIT CHARUSAT',
+  title: 'Git Club Challenge Arena',
   description:
-    'Git Club Challenge Arena — A gamified wizarding platform for first-year students to discover coding, web, design, and git challenges, submit solutions, earn House Points, and climb the Hall of Wizards.',
+    'Git Club Challenge Arena — A gamified wizarding platform to discover coding, web, design, and git challenges, submit solutions, earn House Points, and climb the Hall of Wizards.',
 };
 
 export default function RootLayout({

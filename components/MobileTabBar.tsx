@@ -3,17 +3,21 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Sparkles, Trophy, Shield, Feather, User } from 'lucide-react';
+import { Sparkles, Trophy, Shield, Feather, User, ShieldAlert } from 'lucide-react';
+import { useArenaStore } from '@/lib/store';
 
 export default function MobileTabBar() {
   const pathname = usePathname();
+  const { isMounted, state } = useArenaStore();
 
   const tabs = [
     { href: '/', label: 'Arena', icon: Feather },
     { href: '/challenges', label: 'Quests', icon: Sparkles },
     { href: '/leaderboard', label: 'Hall', icon: Trophy },
     { href: '/dashboard', label: 'Progress', icon: Shield },
-    { href: '/profile', label: 'Profile', icon: User },
+    ...(isMounted && state.role === 'admin'
+      ? [{ href: '/admin', label: 'Admin', icon: ShieldAlert }]
+      : [{ href: '/profile', label: 'Profile', icon: User }]),
   ];
 
   return (

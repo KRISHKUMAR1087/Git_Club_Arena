@@ -2,10 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Sparkles, Search, Filter, Lock, CheckCircle2, Flame, RefreshCw, PlusCircle } from 'lucide-react';
+import { Sparkles, Search, Filter, Lock, CheckCircle2, Flame, RefreshCw, PlusCircle, ShieldAlert } from 'lucide-react';
 import { QuestCard } from '@/components/ParchmentCard';
 import { SkeletonLoader } from '@/components/SkeletonLoader';
 import { useArenaStore } from '@/lib/store';
+import AuthGate from '@/components/AuthGate';
 
 export default function ChallengesPage() {
   const { isMounted, state, allQuests } = useArenaStore();
@@ -44,35 +45,50 @@ export default function ChallengesPage() {
   });
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-24 select-none">
-      {/* Header Title & Admin Action */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="text-center md:text-left space-y-2">
-          <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3 py-1 rounded-full text-xs font-heading text-gold-300">
-            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
-            <span>GIT CLUB ARENA • QUEST VAULT</span>
+    <AuthGate
+      title="Quest Vault Access Gate"
+      description="You must sign in as a Wizard Participant or Admin to explore challenges and cast spell submissions."
+    >
+      <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-24 select-none">
+        {/* Header Title & Admin Action */}
+        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div className="text-center md:text-left space-y-2">
+            <div className="inline-flex items-center gap-2 bg-gold-500/10 border border-gold-500/30 px-3.5 py-1 rounded-full text-xs font-heading font-bold text-gold-300">
+              <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+              <span>GIT CLUB ARENA • QUEST VAULT</span>
+            </div>
+            <h1 className="text-3xl sm:text-4xl font-heading font-extrabold gold-heading">
+              WIZARD QUESTS & CHALLENGES
+            </h1>
+            <p className="text-xs sm:text-sm text-navy-200">
+              Discover active coding tasks, resolve merge conflicts, craft responsive web pages, and cast spell solutions for House Points.
+            </p>
           </div>
-          <h1 className="text-3xl sm:text-4xl font-heading font-extrabold gold-heading">
-            WIZARD QUESTS & CHALLENGES
-          </h1>
-          <p className="text-xs sm:text-sm text-navy-300">
-            Discover active coding tasks, resolve merge conflicts, craft responsive web pages, and cast spell solutions for House Points.
-          </p>
+
+          {/* Admin Create Quest Action Button */}
+          {state.role === 'admin' ? (
+            <Link
+              href="/admin"
+              className="btn-admin py-2.5 px-4 text-xs uppercase tracking-wider shrink-0 flex items-center gap-2"
+              title="Open Admin Portal to create custom detailed challenges"
+            >
+              <ShieldAlert className="w-4 h-4" />
+              <span>Admin: Create Quest</span>
+            </Link>
+          ) : (
+            <Link
+              href="/admin"
+              className="btn-secondary-wizard py-2.5 px-4 text-xs uppercase tracking-wider shrink-0 flex items-center gap-2"
+              title="Open Admin Portal to create custom detailed challenges"
+            >
+              <PlusCircle className="w-4 h-4" />
+              <span>Admin Portal</span>
+            </Link>
+          )}
         </div>
 
-        {/* Admin Create Quest Action Button */}
-        <Link
-          href="/admin"
-          className="btn-wizard py-2.5 px-4 text-xs uppercase tracking-wider shrink-0 flex items-center gap-2"
-          title="Open Admin Portal to create custom detailed challenges"
-        >
-          <PlusCircle className="w-4 h-4" />
-          <span>Admin: Create Quest</span>
-        </Link>
-      </div>
-
-      {/* Tabs Row (Active / Upcoming / Completed / All) */}
-      <div className="flex flex-wrap items-center justify-center gap-2 border-b border-gold-500/20 pb-4">
+        {/* Tabs Row (Active / Upcoming / Completed / All) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 border-b border-gold-500/20 pb-4">
         {[
           { key: 'active', label: 'Active Quests', count: activeCount, icon: Flame },
           { key: 'upcoming', label: 'Upcoming Quests', count: upcomingCount, icon: Lock },
@@ -210,5 +226,6 @@ export default function ChallengesPage() {
         )}
       </SkeletonLoader>
     </div>
+    </AuthGate>
   );
 }

@@ -1,40 +1,45 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800&family=Cinzel:wght@700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --color-bg-main: #060a17;
-  --color-bg-card: #0f182e;
-  --color-bg-card-alt: #162242;
-  --color-border: rgba(245, 158, 11, 0.25);
+  --color-bg-main: #040714;
+  --color-bg-card: #0a1026;
+  --color-bg-card-alt: #0f1738;
+  --color-border: rgba(250, 204, 21, 0.28);
   --color-text-gold: #fde047;
-  --color-text-parchment: #fef08a;
-  --color-text-muted: #cbd5e1;
+  --color-text-parchment: #fef3c7;
+  --color-text-body: #e2e8f0;
+  --color-text-muted: #94a3b8;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     color-scheme: dark;
-    font-size: 105%;
+    font-size: 112%;
   }
 
   body {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
-    background-color: #060a17;
-    color: #f1f5f9;
+    background-color: #040714;
+    color: #f8fafc;
     -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     background-image: 
-      radial-gradient(circle at 50% 0%, rgba(30, 41, 59, 0.7) 0%, rgba(6, 10, 23, 1) 90%);
+      radial-gradient(ellipse 80% 50% at 50% -20%, rgba(37, 53, 110, 0.5), transparent 70%),
+      radial-gradient(circle at 100% 100%, rgba(20, 30, 65, 0.35), transparent 50%),
+      radial-gradient(circle at 0% 100%, rgba(15, 23, 56, 0.35), transparent 50%);
     background-attachment: fixed;
     min-height: 100vh;
+    line-height: 1.6;
   }
 
   h1, h2, h3, h4 {
     font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
     font-weight: 800;
   }
 
@@ -47,7 +52,7 @@
   }
 
   *:focus-visible {
-    outline: 2px solid #f59e0b;
+    outline: 2px solid #facc15;
     outline-offset: 2px;
     border-radius: 8px;
   }
@@ -57,64 +62,66 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #060a17;
+    background: #040714;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1e293b;
-    border: 1px solid rgba(245, 158, 11, 0.3);
+    background: #18234d;
+    border: 1px solid rgba(250, 204, 21, 0.3);
     border-radius: 4px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #f59e0b;
+    background: #eab308;
   }
 }
 
 @layer components {
-  /* High-Contrast Matte Parchment Card */
+  /* High-Contrast Matte Parchment Card with Glow */
   .parchment-card {
-    background: #0f182e;
-    border: 1px solid rgba(245, 158, 11, 0.25);
+    background: #0a1026;
+    border: 1px solid rgba(250, 204, 21, 0.22);
     border-radius: 1.25rem;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.7), 0 0 15px rgba(250, 204, 21, 0.05);
     backdrop-filter: blur(12px);
-    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .parchment-card:hover {
-    border-color: rgba(245, 158, 11, 0.5);
+    border-color: rgba(250, 204, 21, 0.5);
     transform: translateY(-2px);
-    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.8);
+    box-shadow: 0 16px 36px -5px rgba(0, 0, 0, 0.85), 0 0 25px rgba(250, 204, 21, 0.12);
   }
 
   /* High-Legibility Gold Heading */
   .gold-heading {
-    color: #fde047;
+    background: linear-gradient(135deg, #ffffff 0%, #fef08a 40%, #facc15 80%, #ca8a04 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.015em;
   }
 
   /* Primary High-Contrast Wizard Button */
   .btn-wizard {
-    background: #f59e0b;
-    color: #060a17;
+    background: linear-gradient(135deg, #fde047 0%, #facc15 50%, #eab308 100%);
+    color: #040714;
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-weight: 800;
-    font-size: 0.875rem;
-    padding: 0.75rem 1.75rem;
-    border-radius: 0.875rem;
-    border: 1px solid #fde047;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.95rem;
+    border: 1px solid #fef08a;
     transition: all 0.2s ease-in-out;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.3);
+    box-shadow: 0 4px 18px rgba(250, 204, 21, 0.35);
   }
 
   .btn-wizard:hover {
-    background: #fbbf24;
-    color: #060a17;
-    box-shadow: 0 6px 20px rgba(245, 158, 11, 0.45);
+    background: linear-gradient(135deg, #ffffff 0%, #fde047 60%, #facc15 100%);
+    color: #040714;
+    box-shadow: 0 6px 24px rgba(250, 204, 21, 0.5);
     transform: translateY(-1px);
   }
 
@@ -122,16 +129,16 @@
     transform: scale(0.98);
   }
 
-  /* Secondary Button */
+  /* Secondary Wizard Button */
   .btn-secondary-wizard {
-    background: #1e293b;
-    color: #fde047;
+    background: #0f1738;
+    color: #fef08a;
     font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
     font-weight: 700;
-    font-size: 0.875rem;
-    padding: 0.75rem 1.5rem;
-    border-radius: 0.875rem;
-    border: 1px solid rgba(245, 158, 11, 0.3);
+    font-size: 0.95rem;
+    padding: 0.85rem 1.65rem;
+    border-radius: 0.95rem;
+    border: 1px solid rgba(250, 204, 21, 0.3);
     transition: all 0.2s ease-in-out;
     display: inline-flex;
     align-items: center;
@@ -140,15 +147,41 @@
   }
 
   .btn-secondary-wizard:hover {
-    border-color: #fde047;
-    background: #334155;
+    border-color: #facc15;
+    background: #18234d;
     color: #ffffff;
+    box-shadow: 0 0 15px rgba(250, 204, 21, 0.2);
+  }
+
+  /* Admin Theme Button */
+  .btn-admin {
+    background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%);
+    color: #040714;
+    font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    padding: 0.85rem 1.85rem;
+    border-radius: 0.95rem;
+    border: 1px solid #7dd3fc;
+    transition: all 0.2s ease-in-out;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 4px 18px rgba(56, 189, 248, 0.35);
+  }
+
+  .btn-admin:hover {
+    background: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 100%);
+    color: #040714;
+    box-shadow: 0 6px 24px rgba(56, 189, 248, 0.5);
+    transform: translateY(-1px);
   }
 }
 
 /* Lightning Bolt Divider SVG helper */
 .lightning-divider {
-  background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.4) 50%, transparent 100%);
+  background: linear-gradient(90deg, transparent 0%, rgba(250, 204, 21, 0.4) 50%, transparent 100%);
   height: 1px;
   width: 100%;
 }

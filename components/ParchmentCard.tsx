@@ -44,35 +44,35 @@ export function QuestCard({ quest, userStatus = 'Not Started' }: QuestCardProps)
       <div>
         {/* Category & Difficulty Row */}
         <div className="flex items-center justify-between gap-2 mb-3">
-          <span className={`text-[11px] font-heading font-bold px-2.5 py-0.5 rounded-md border ${categoryBadges[quest.category] || categoryBadges.Coding}`}>
+          <span className={`text-xs font-heading font-bold px-3 py-1 rounded-lg border ${categoryBadges[quest.category] || categoryBadges.Coding}`}>
             {quest.category}
           </span>
 
-          <span className={`text-[11px] font-heading font-bold px-2.5 py-0.5 rounded-md border ${difficultyBadges[quest.difficulty] || difficultyBadges.Adept}`}>
+          <span className={`text-xs font-heading font-bold px-3 py-1 rounded-lg border ${difficultyBadges[quest.difficulty] || difficultyBadges.Adept}`}>
             {quest.difficulty} ({quest.difficultyLabel})
           </span>
         </div>
 
         {/* Quest Title */}
-        <h3 className="text-lg font-heading font-bold text-gold-200 group-hover:text-gold-300 transition-colors mb-2 line-clamp-1">
+        <h3 className="text-xl font-heading font-extrabold text-gold-200 group-hover:text-gold-300 transition-colors mb-2 line-clamp-1">
           {quest.title}
         </h3>
 
         {/* Quest Description */}
-        <p className="text-xs text-navy-300 line-clamp-2 mb-4 leading-relaxed">
+        <p className="text-sm text-navy-200 line-clamp-2 mb-4 leading-relaxed font-body">
           {quest.description}
         </p>
       </div>
 
       <div>
         {/* Points & Deadline Row */}
-        <div className="flex items-center justify-between border-t border-gold-500/15 pt-3 mb-4 text-xs">
-          <div className="flex items-center gap-1 font-bold text-gold-300">
-            <Sparkles className="w-3.5 h-3.5 text-gold-400" />
+        <div className="flex items-center justify-between border-t border-gold-500/20 pt-3.5 mb-4 text-sm">
+          <div className="flex items-center gap-1.5 font-extrabold text-gold-300">
+            <Sparkles className="w-4 h-4 text-gold-400" />
             <span>{quest.points} House Points</span>
           </div>
 
-          <div className="flex items-center gap-1 text-[11px] text-navy-400">
+          <div className="flex items-center gap-1.5 text-xs text-navy-300 font-medium">
             <Clock className="w-3.5 h-3.5" />
             <span>{isUpcoming ? quest.unlockDate : quest.deadline}</span>
           </div>
@@ -81,11 +81,11 @@ export function QuestCard({ quest, userStatus = 'Not Started' }: QuestCardProps)
         {/* Action Button & Status Chip */}
         <div className="flex items-center justify-between gap-2">
           {/* Status Chip */}
-          <span className={`text-[10px] font-heading font-semibold px-2 py-0.5 rounded ${
-            userStatus === 'Completed' ? 'bg-emerald-950 text-emerald-400 border border-emerald-500/30' :
-            userStatus === 'Submitted' ? 'bg-gold-950 text-gold-300 border border-gold-500/30' :
-            userStatus === 'In Progress' ? 'bg-moonlit-950 text-moonlit-400 border border-moonlit-500/30' :
-            'bg-navy-900 text-navy-400 border border-navy-800'
+          <span className={`text-xs font-heading font-bold px-2.5 py-1 rounded-md ${
+            userStatus === 'Completed' ? 'bg-emerald-950 text-emerald-300 border border-emerald-500/40 shadow-sm' :
+            userStatus === 'Submitted' ? 'bg-gold-950 text-gold-300 border border-gold-500/40 shadow-sm' :
+            userStatus === 'In Progress' ? 'bg-moonlit-950 text-moonlit-300 border border-moonlit-500/40 shadow-sm' :
+            'bg-navy-900 text-navy-300 border border-navy-800'
           }`}>
             {userStatus}
           </span>
@@ -94,18 +94,18 @@ export function QuestCard({ quest, userStatus = 'Not Started' }: QuestCardProps)
           {isUpcoming ? (
             <button
               disabled
-              className="btn-secondary-wizard py-1.5 px-3 text-[11px] opacity-50 cursor-not-allowed flex items-center gap-1"
+              className="btn-secondary-wizard py-2 px-3.5 text-xs opacity-50 cursor-not-allowed flex items-center gap-1.5"
             >
-              <Lock className="w-3 h-3" />
+              <Lock className="w-3.5 h-3.5" />
               Locked
             </button>
           ) : (
             <Link
               href={`/challenges/${quest.id}`}
-              className="btn-wizard py-1.5 px-3 text-[11px] flex items-center gap-1"
+              className="btn-wizard py-2 px-3.5 text-xs flex items-center gap-1.5"
             >
-              <span>{userStatus === 'Completed' ? 'View Details' : 'Open Quest'}</span>
-              <ChevronRight className="w-3.5 h-3.5" />
+              <span>{userStatus === 'Completed' ? 'View Solution' : 'Begin Quest'}</span>
+              <ChevronRight className="w-4 h-4" />
             </Link>
           )}
         </div>

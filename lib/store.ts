@@ -19,6 +19,7 @@ export interface UserSubmission {
 
 export interface UserState {
   isLoggedIn: boolean;
+  role: 'wizard' | 'admin';
   wizardName: string;
   email: string;
   teamName: string;
@@ -34,61 +35,32 @@ export interface UserState {
   secretChamberUnlocked: boolean;
 }
 
-const STORAGE_KEY = 'git_club_arena_user_state_v3';
+const STORAGE_KEY = 'git_club_arena_user_state_v5';
+
+export function computePointsFromSubmissions(submissions: Record<string, UserSubmission>): number {
+  return Object.values(submissions || {}).reduce((total, sub) => {
+    if (sub.status === 'Completed') {
+      return total + (sub.pointsEarned || 0);
+    }
+    return total;
+  }, 0);
+}
 
 const INITIAL_STATE: UserState = {
-  isLoggedIn: true,
-  wizardName: 'First Year Wizard',
-  email: 'wizard.wizardry@charusat.edu.in',
-  teamName: 'CSPIT Wizardry 101',
+  isLoggedIn: false,
+  role: 'wizard',
+  wizardName: 'Wizard Apprentice',
+  email: 'wizard@gitclub.arena',
+  teamName: 'Gryffindor Coders',
   house: 'Gryffindor',
-  bio: 'First year engineering wizard at CSPIT CHARUSAT. Solving algorithms and crafting web apps for the Git Club Treasure Hunt.',
-  points: 350,
-  streak: 3,
-  submissions: {
-    'quest-yule-ball': {
-      questId: 'quest-yule-ball',
-      demoUrl: 'https://yule-ball-poster.vercel.app',
-      submittedAt: 'Sept 29, 2026',
-      completedAt: 'Sept 29, 2026',
-      attempts: 1,
-      pointsEarned: 120,
-      status: 'Completed'
-    },
-    'quest-triwizard-podium': {
-      questId: 'quest-triwizard-podium',
-      demoUrl: 'https://triwizard-podium.demo.dev',
-      submittedAt: 'Sept 28, 2026',
-      completedAt: 'Sept 28, 2026',
-      attempts: 1,
-      pointsEarned: 130,
-      status: 'Completed'
-    },
-    'quest-debug-cauldron': {
-      questId: 'quest-debug-cauldron',
-      submittedAt: 'Sept 30, 2026',
-      completedAt: 'Sept 30, 2026',
-      attempts: 2,
-      pointsEarned: 100,
-      status: 'Completed'
-    },
-    'quest-sorting-hat': {
-      questId: 'quest-sorting-hat',
-      githubUrl: 'https://github.com/charusat/sorting-hat-algo',
-      submittedAt: 'Sept 30, 2026',
-      attempts: 1,
-      pointsEarned: 0,
-      status: 'In Progress'
-    }
-  },
-  unlockedBadges: ['first-spell', 'candle-master'],
-  activityLog: [
-    { id: '1', title: 'Completed "Debug the Potion Cauldron"', timestamp: '2 hours ago', points: 100 },
-    { id: '2', title: 'Completed "Poster for the Yule Ball"', timestamp: 'Yesterday', points: 120 },
-    { id: '3', title: 'Completed "Triwizard Tournament Score Tracker"', timestamp: '2 days ago', points: 130 }
-  ],
+  bio: 'Passionate developer solving algorithmic challenges, crafting interfaces, and mastering Git spells.',
+  points: 0,
+  streak: 1,
+  submissions: {},
+  unlockedBadges: [],
+  activityLog: [],
   customQuests: [],
-  isOnboarded: true,
+  isOnboarded: false,
   secretChamberUnlocked: false
 };
 
@@ -101,7 +73,10 @@ export function useArenaStore() {
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) {
-        setState(JSON.parse(saved));
+        const parsed = JSON.parse(saved);
+        // Ensure points dynamically match completed submissions
+        const truePoints = computePointsFromSubmissions(parsed.submissions || {});
+        setState({ ...parsed, points: truePoints });
       } else {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(INITIAL_STATE));
       }
@@ -111,24 +86,98 @@ export function useArenaStore() {
   }, []);
 
   const saveState = (newState: UserState) => {
-    setState(newState);
+    // Ensure points are always accurately synced to completed submissions
+    const verifiedPoints = computePointsFromSubmissions(newState.submissions || {});
+    const stateToSave = { ...newState, points: verifiedPoints };
+    setState(stateToSave);
     if (typeof window !== 'undefined') {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newState));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(stateToSave));
       } catch (err) {
         console.error('Failed to save arena state:', err);
       }
     }
   };
 
-  const login = (name: string, email: string, team: string, house: UserState['house']) => {
+  const login = (
+    name: string,
+    email: string,
+    team: string,
+    house: UserState['house'] = 'Gryffindor',
+    role: 'wizard' | 'admin' = 'wizard'
+  ) => {
+    const verifiedPoints = computePointsFromSubmissions(state.submissions || {});
     const updated: UserState = {
       ...state,
       isLoggedIn: true,
-      wizardName: name || 'First Year Wizard',
-      email: email || 'wizard@charusat.edu.in',
-      teamName: team || 'CSPIT Wizardry 101',
-      house,
+      role,
+      wizardName: name || (role === 'admin' ? 'Arena Grandmaster (Admin)' : 'Wizard Apprentice'),
+      email: email || (role === 'admin' ? 'admin@gitclub.arena' : 'wizard@gitclub.arena'),
+      teamName: team || (role === 'admin' ? 'Arena Staff' : 'Gryffindor Coders'),
+      house: house || 'Gryffindor',
+      points: verifiedPoints,
+      isOnboarded: true
+    };
+    saveState(updated);
+  };
+
+  const loginAsDemoParticipant = () => {
+    const demoSubmissions: Record<string, UserSubmission> = {
+      'quest-debug-cauldron': {
+        questId: 'quest-debug-cauldron',
+        submittedAt: 'Today',
+        completedAt: 'Today',
+        attempts: 1,
+        pointsEarned: 100,
+        status: 'Completed'
+      },
+      'quest-sorting-hat': {
+        questId: 'quest-sorting-hat',
+        githubUrl: 'https://github.com/gitclub/sorting-hat-algo',
+        submittedAt: 'Today',
+        completedAt: 'Today',
+        attempts: 1,
+        pointsEarned: 175,
+        status: 'Completed'
+      }
+    };
+
+    const verifiedPoints = computePointsFromSubmissions(demoSubmissions);
+
+    const updated: UserState = {
+      ...state,
+      isLoggedIn: true,
+      role: 'wizard',
+      wizardName: 'Aarav Patel',
+      email: 'aarav.patel@gitclub.arena',
+      teamName: 'Gryffindor Coderz',
+      house: 'Gryffindor',
+      submissions: demoSubmissions,
+      points: verifiedPoints, // Exactly 275 from the 2 completed tasks
+      streak: 4,
+      unlockedBadges: ['first-spell', 'sorting-hat-champion'],
+      activityLog: [
+        { id: '1', title: 'Completed "The Sorting Hat Algorithm"', timestamp: '1 hour ago', points: 175 },
+        { id: '2', title: 'Completed "Debug the Potion Cauldron"', timestamp: '3 hours ago', points: 100 },
+      ],
+      isOnboarded: true
+    };
+    saveState(updated);
+  };
+
+  const loginAsAdmin = () => {
+    const verifiedPoints = computePointsFromSubmissions(state.submissions || {});
+    const updated: UserState = {
+      ...state,
+      isLoggedIn: true,
+      role: 'admin',
+      wizardName: 'Arena Grandmaster (Admin)',
+      email: 'admin@gitclub.arena',
+      teamName: 'Git Club Command',
+      house: 'Gryffindor',
+      points: verifiedPoints,
+      streak: 7,
+      unlockedBadges: ['first-spell', 'candle-master', 'archmage-slayer', 'house-points-500', 'secret-chamber-finder'],
       isOnboarded: true
     };
     saveState(updated);
@@ -136,8 +185,19 @@ export function useArenaStore() {
 
   const logout = () => {
     const updated: UserState = {
-      ...state,
-      isLoggedIn: false
+      ...INITIAL_STATE,
+      isLoggedIn: false,
+      wizardName: 'Guest Wizard',
+      email: '',
+      teamName: '',
+      points: 0,
+      streak: 0,
+      submissions: {},
+      unlockedBadges: [],
+      activityLog: [],
+      customQuests: state.customQuests || [],
+      isOnboarded: false,
+      secretChamberUnlocked: false
     };
     saveState(updated);
   };
@@ -265,6 +325,8 @@ export function useArenaStore() {
     level,
     levelProgress,
     login,
+    loginAsDemoParticipant,
+    loginAsAdmin,
     logout,
     updateProfileDetails,
     addCustomQuest,

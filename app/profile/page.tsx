@@ -3,10 +3,11 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Sparkles, Trophy, Flame, Shield, User, Mail, Save, LogOut, RotateCcw, CheckCircle2, Award, Github, ExternalLink, Edit3 } from 'lucide-react';
+import { Sparkles, Trophy, Flame, Shield, User, Mail, Save, LogOut, RotateCcw, CheckCircle2, Award, Github, ExternalLink, Edit3, ShieldAlert } from 'lucide-react';
 import { useArenaStore } from '@/lib/store';
 import { QUESTS_DATA, ALL_BADGES } from '@/lib/mockData';
 import { soundManager } from '@/lib/audio';
+import AuthGate from '@/components/AuthGate';
 
 export default function ProfilePage() {
   const router = useRouter();
@@ -14,7 +15,7 @@ export default function ProfilePage() {
 
   const [wizardName, setWizardName] = useState(state.wizardName);
   const [teamName, setTeamName] = useState(state.teamName);
-  const [email, setEmail] = useState(state.email || 'wizard@charusat.edu.in');
+  const [email, setEmail] = useState(state.email || 'wizard@gitclub.arena');
   const [house, setHouse] = useState(state.house);
   const [bio, setBio] = useState(state.bio || '');
   const [isEditing, setIsEditing] = useState(false);
@@ -50,34 +51,43 @@ export default function ProfilePage() {
   };
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
-      {/* Profile Banner Card */}
-      <div className="parchment-card p-6 md:p-8 border-gold-500/40 relative">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
-            <div className="w-20 h-20 rounded-2xl bg-gold-500/20 border-2 border-gold-400 text-gold-300 flex items-center justify-center font-heading font-extrabold text-3xl shadow-gothic shrink-0">
-              {isMounted ? state.wizardName.charAt(0) : 'W'}
-            </div>
-            <div>
-              <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
-                <h1 className="text-2xl sm:text-3xl font-heading font-extrabold gold-heading">
-                  {isMounted ? state.wizardName : 'First Year Wizard'}
-                </h1>
-                <span className="bg-gold-500/20 border border-gold-500/40 px-3 py-0.5 rounded-full text-xs font-heading font-bold text-gold-300">
-                  Lvl {level}
-                </span>
+    <AuthGate
+      title="Wizard Profile Gate"
+      description="You must sign in to view and manage your wizard identity, submitted solutions, and earned badges."
+    >
+      <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
+        {/* Profile Banner Card */}
+        <div className="parchment-card p-6 md:p-8 border-gold-500/40 relative">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex flex-col sm:flex-row items-center gap-5 text-center sm:text-left">
+              <div className="w-20 h-20 rounded-2xl bg-gold-500/20 border-2 border-gold-400 text-gold-300 flex items-center justify-center font-heading font-extrabold text-3xl shadow-gothic shrink-0">
+                {isMounted ? state.wizardName.charAt(0) : 'W'}
               </div>
-              <p className="text-xs text-navy-400 mb-2">
-                {isMounted ? state.email : 'wizard@charusat.edu.in'} • {isMounted ? state.teamName : 'CSPIT Wizardry'} • {isMounted ? state.house : 'Gryffindor'} Chamber
-              </p>
-              <p className="text-xs text-navy-300 max-w-lg leading-relaxed">
-                {isMounted && state.bio ? state.bio : 'First year engineering wizard participating in Git Club Treasure Hunt at CSPIT CHARUSAT.'}
-              </p>
+              <div>
+                <div className="flex items-center justify-center sm:justify-start gap-2 mb-1">
+                  <h1 className="text-2xl sm:text-3xl font-heading font-extrabold gold-heading">
+                    {isMounted ? state.wizardName : 'Wizard Apprentice'}
+                  </h1>
+                  <span className="bg-gold-500/20 border border-gold-500/40 px-3 py-0.5 rounded-full text-xs font-heading font-bold text-gold-300">
+                    Lvl {level}
+                  </span>
+                  {state.role === 'admin' && (
+                    <span className="bg-sky-500/20 border border-sky-500/40 px-3 py-0.5 rounded-full text-xs font-heading font-bold text-sky-300 flex items-center gap-1">
+                      <ShieldAlert className="w-3 h-3" /> Admin
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-navy-300 mb-2">
+                  {isMounted ? state.email : 'wizard@gitclub.arena'} • {isMounted ? state.teamName : 'Gryffindor Coders'} • {isMounted ? state.house : 'Gryffindor'} Chamber
+                </p>
+                <p className="text-xs text-navy-200 max-w-lg leading-relaxed">
+                  {isMounted && state.bio ? state.bio : 'Passionate developer solving algorithmic challenges, crafting interfaces, and mastering Git spells.'}
+                </p>
+              </div>
             </div>
-          </div>
 
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center gap-3">
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center gap-3">
             <button
               type="button"
               onClick={() => setIsEditing(!isEditing)}
@@ -345,5 +355,6 @@ export default function ProfilePage() {
         </div>
       </div>
     </div>
+    </AuthGate>
   );
 }

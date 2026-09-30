@@ -7,6 +7,7 @@ import { useArenaStore } from '@/lib/store';
 import { QUESTS_DATA, ALL_BADGES } from '@/lib/mockData';
 import StatRadarChart from '@/components/StatRadarChart';
 import { SkeletonLoader } from '@/components/SkeletonLoader';
+import AuthGate from '@/components/AuthGate';
 
 export default function DashboardPage() {
   const { isMounted, state, level, levelProgress } = useArenaStore();
@@ -32,31 +33,35 @@ export default function DashboardPage() {
   const whatNextQuest = uncompletedActive || QUESTS_DATA[0];
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
-      <SkeletonLoader skeletonType="dashboard">
-      {/* Header Profile Summary Card */}
-      <div className="parchment-card p-6 md:p-8 border-gold-500/40 relative">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4 text-center md:text-left">
-            <div className="w-16 h-16 rounded-2xl bg-gold-500/20 border-2 border-gold-400 text-gold-300 flex items-center justify-center font-heading font-extrabold text-2xl shadow-torch">
-              {isMounted ? state.wizardName.charAt(0) : 'W'}
-            </div>
-            <div>
-              <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
-                <h1 className="text-2xl sm:text-3xl font-heading font-extrabold gold-heading">
-                  {isMounted ? state.wizardName : 'First Year Wizard'}
-                </h1>
-                <span className="bg-gold-500/20 border border-gold-500/40 px-2.5 py-0.5 rounded-full text-xs font-heading font-bold text-gold-300">
-                  Lvl {level}
-                </span>
+    <AuthGate
+      title="Wizard Progress Dashboard"
+      description="You must sign in to view your real-time level progress, category skill radar, and unlocked badges."
+    >
+      <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-32 select-none">
+        <SkeletonLoader skeletonType="dashboard">
+        {/* Header Profile Summary Card */}
+        <div className="parchment-card p-6 md:p-8 border-gold-500/40 relative">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-4 text-center md:text-left">
+              <div className="w-16 h-16 rounded-2xl bg-gold-500/20 border-2 border-gold-400 text-gold-300 flex items-center justify-center font-heading font-extrabold text-2xl shadow-torch">
+                {isMounted ? state.wizardName.charAt(0) : 'W'}
               </div>
-              <p className="text-xs text-navy-400">
-                {isMounted ? state.teamName : 'CSPIT Wizardry'} • {isMounted ? state.house : 'Gryffindor'} Chamber
-              </p>
+              <div>
+                <div className="flex items-center justify-center md:justify-start gap-2 mb-1">
+                  <h1 className="text-2xl sm:text-3xl font-heading font-extrabold gold-heading">
+                    {isMounted ? state.wizardName : 'Wizard Apprentice'}
+                  </h1>
+                  <span className="bg-gold-500/20 border border-gold-500/40 px-2.5 py-0.5 rounded-full text-xs font-heading font-bold text-gold-300">
+                    Lvl {level}
+                  </span>
+                </div>
+                <p className="text-xs text-navy-300">
+                  {isMounted ? state.teamName : 'Gryffindor Coders'} • {isMounted ? state.house : 'Gryffindor'} Chamber
+                </p>
+              </div>
             </div>
-          </div>
 
-          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-4">
             {/* Candle Streak Pill */}
             <div className="bg-navy-900 border border-gold-500/30 px-4 py-2 rounded-xl text-center">
               <span className="text-[10px] font-heading font-bold text-navy-400 uppercase tracking-widest block">
@@ -254,5 +259,6 @@ export default function DashboardPage() {
       </div>
       </SkeletonLoader>
     </div>
+    </AuthGate>
   );
 }

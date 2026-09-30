@@ -7,6 +7,7 @@ import { Sparkles, CheckCircle2, ArrowLeft, ArrowRight, Code2, ShieldAlert, Send
 import { useArenaStore } from '@/lib/store';
 import SubmissionModal from '@/components/SubmissionModal';
 import { soundManager } from '@/lib/audio';
+import AuthGate from '@/components/AuthGate';
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -32,7 +33,7 @@ export default function QuestDetailPage({ params }: PageProps) {
     difficultyLabel: 'Medium' as const,
     points: 175,
     status: 'active' as const,
-    deadline: 'Sept 30, 2026 • 04:20 PM',
+    deadline: 'Season 1 • Active Round',
     description: 'Write a function that takes a wizard student profile and deterministically assigns them to one of four House Chambers.',
     requirements: ['Implement house scoring formula', 'Return confidence percentage'],
     rules: ['TypeScript/JavaScript only'],
@@ -55,9 +56,13 @@ export default function QuestDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-24 select-none">
-      {/* Back to Quests Navigation Link */}
-      <Link href="/challenges" className="inline-flex items-center gap-2 text-xs font-heading font-bold text-gold-400 hover:text-gold-300 transition-colors">
+    <AuthGate
+      title="Quest Chamber Access"
+      description="You must sign in to view full challenge details, inspect code templates, and submit solutions."
+    >
+      <div className="min-h-screen py-8 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8 pb-24 select-none">
+        {/* Back to Quests Navigation Link */}
+        <Link href="/challenges" className="inline-flex items-center gap-2 text-xs font-heading font-bold text-gold-400 hover:text-gold-300 transition-colors">
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Quest Vault</span>
       </Link>
@@ -263,5 +268,6 @@ export default function QuestDetailPage({ params }: PageProps) {
         />
       )}
     </div>
+    </AuthGate>
   );
 }

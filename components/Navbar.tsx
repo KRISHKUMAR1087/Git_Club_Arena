@@ -48,14 +48,14 @@ export default function Navbar() {
               <span className="font-heading font-extrabold text-base sm:text-lg text-gold-300 tracking-wider block leading-tight">
                 GIT CLUB ARENA
               </span>
-              <span className="text-[10px] font-mono text-navy-400 block tracking-widest uppercase text-gold-500/70">
-                CSPIT CHARUSAT
+              <span className="text-[10px] font-mono text-gold-400/80 block tracking-widest uppercase">
+                CHALLENGE ARENA
               </span>
             </div>
           </Link>
 
           {/* Desktop Nav Links */}
-          <nav className="hidden md:flex items-center gap-1 bg-navy-900/60 p-1.5 rounded-xl border border-gold-500/15">
+          <nav className="hidden md:flex items-center gap-1 bg-navy-900/80 p-1.5 rounded-xl border border-gold-500/20">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = pathname === link.href || (link.href !== '/' && pathname.startsWith(link.href));
@@ -66,7 +66,7 @@ export default function Navbar() {
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-heading font-semibold transition-all flex items-center gap-1.5 ${
                     isActive
                       ? 'bg-gold-500/20 text-gold-300 border border-gold-500/40 shadow-torch'
-                      : 'text-navy-300 hover:text-gold-300 hover:bg-navy-850'
+                      : 'text-navy-200 hover:text-gold-300 hover:bg-navy-850'
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5" />
@@ -74,6 +74,19 @@ export default function Navbar() {
                 </Link>
               );
             })}
+
+            {isMounted && state.role === 'admin' && (
+              <Link
+                href="/admin"
+                className={`px-3.5 py-1.5 rounded-lg text-xs font-heading font-bold transition-all flex items-center gap-1.5 ${
+                  pathname.startsWith('/admin')
+                    ? 'bg-sky-500/20 text-sky-300 border border-sky-500/40 shadow-moonlit'
+                    : 'text-sky-400 hover:text-sky-300 hover:bg-navy-850'
+                }`}
+              >
+                <span>⚡ Admin</span>
+              </Link>
+            )}
           </nav>
 
           {/* Right Action Bar */}
@@ -81,7 +94,7 @@ export default function Navbar() {
             {/* Command Palette Button */}
             <button
               onClick={() => setPaletteOpen(true)}
-              className="hidden sm:flex items-center gap-1.5 bg-navy-900/80 border border-gold-500/30 px-2.5 py-1.5 rounded-xl text-xs text-navy-300 hover:border-gold-400 hover:text-gold-200 transition-all font-heading"
+              className="hidden sm:flex items-center gap-1.5 bg-navy-900/80 border border-gold-500/30 px-2.5 py-1.5 rounded-xl text-xs text-navy-200 hover:border-gold-400 hover:text-gold-200 transition-all font-heading"
               title="Open Command Palette (Cmd+K)"
             >
               <Search className="w-3.5 h-3.5 text-gold-400" />

@@ -35,9 +35,9 @@ export default function CastleSkyline() {
         {/* Poster Tagline Scroll Banner */}
         <div className="inline-block relative bg-navy-900/90 backdrop-blur-md border border-gold-500/40 px-6 py-3.5 rounded-2xl shadow-torch max-w-2xl">
           <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-navy-950 border border-gold-500/50 px-3 py-0.5 rounded-full text-[10px] font-bold text-gold-300 tracking-widest uppercase">
-            Official Event Tagline
+            Git Club Arena Creed
           </div>
-          <p className="font-bold text-base md:text-xl text-gold-300 tracking-wide leading-relaxed">
+          <p className="font-bold text-base md:text-xl text-gold-200 tracking-wide leading-relaxed">
             &quot;Come and solve exciting code snippets to reveal where the secret chambers take you&quot;
           </p>
         </div>
